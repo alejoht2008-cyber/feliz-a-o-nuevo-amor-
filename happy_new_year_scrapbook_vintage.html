@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year — Scrapbook Vintage</title>
+
+  <!-- Tipografías románticas vintage -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =====================================================================
+       PALETA VINTAGE COQUETTE VÍVIDA & RESET
+    ===================================================================== */
+    :root {
+      --ruby-base: #5b141e;
+      --ruby-bright: #852130;
+      --ruby-deep: #36080f;
+      --mauve-light: #965a63;
+      --mauve-dark: #6f3b44;
+      --ivory: #fbf6ee;
+      --cream-text: #fff8f0;
+      --ink-dark: #2c1614;
+      --walnut-mid: #5a3425;
+      --walnut-dark: #361c12;
+      --gold-light: #f8e09e;
+      --gold-mid: #c99c47;
+      --gold-dark: #855c1d;
+      --rose-dusty: #cb8f99;
+      --rose-bright: #e07c9a;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: #2b070c;
+      color: var(--cream-text);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Motas doradas sutiles */
+    #dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 8500;
+    }
+
+    /* =====================================================================
+       SISTEMA DE RANURAS DE IMAGEN (.slot-wrap)
+       - Si carga la imagen real (local o subida), muestra <img> y oculta SVG.
+       - Si no existe aún el archivo, oculta <img> y muestra SVG artístico.
+    ===================================================================== */
+    .slot-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      --slot-scale: 1;
+    }
+
+    .slot-wrap .slot-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform: scale(var(--slot-scale, 1));
+      transform-origin: center center;
+      transition: transform 0.25s ease;
+    }
+
+    .slot-wrap .slot-img.cutout {
+      object-fit: contain;
+      filter: drop-shadow(0 14px 20px rgba(24, 5, 10, 0.42)) drop-shadow(0 3px 6px rgba(24, 5, 10, 0.26));
+    }
+
+    .slot-wrap .slot-img.photo {
+      object-fit: cover;
+    }
+
+    .slot-wrap .slot-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(var(--slot-scale, 1));
+      transform-origin: center center;
+      transition: transform 0.25s ease;
+    }
+
+    .slot-wrap .slot-fallback svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .slot-wrap.is-loaded .slot-fallback {
+      display: none;
+    }
+
+    .slot-wrap.is-fallback .slot-img {
+      display: none;
+    }
+
+    /* =====================================================================
+       CONTENEDORES DE PANTALLAS (7 PANTALLAS)
+    ===================================================================== */
+    .screen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 1.5rem 1.4rem 4.1rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.975);
+      transition:
+        opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.5s;
+      z-index: 1;
+    }
+
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      z-index: 10;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', 'Alex Brush', cursive;
+      font-weight: 400;
+      line-height: 1.12;
+      text-align: center;
+    }
+
+    .nav-back {
+      position: absolute;
+      bottom: 1.15rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid currentColor;
+      color: var(--cream-text);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.25rem 0.14rem 0.48rem;
+      cursor: pointer;
+      z-index: 60;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-back:hover {
+      opacity: 0.78;
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    /* =====================================================================
+       1. PORTADA (#screen-home) — ENCAJE VICTORIANO RUBÍ VÍVIDO
+    ===================================================================== */
+    #screen-home {
+      background-color: var(--ruby-base);
+      background-image:
+        radial-gradient(ellipse at center, rgba(168, 36, 56, 0.36) 0%, rgba(91, 20, 30, 0.34) 55%, rgba(28, 4, 9, 0.88) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23c95b6e'%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='7.5' stroke-opacity='0.14'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='1.3' stroke-opacity='0.48'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke='%23f5c4ce' stroke-width='2.1' stroke-dasharray='0.1 7.8' stroke-linecap='round' stroke-opacity='0.48'/%3E%3Cpath d='M100 10C134 25 175 66 190 100C175 134 134 175 100 190C66 175 25 134 10 100C25 66 66 25 100 10Z' stroke-width='0.9' stroke-dasharray='3 3.5' stroke-opacity='0.42'/%3E%3Cpath d='M0 18C18 18 32 32 41 41M200 18C182 18 168 32 159 41M0 182C18 182 32 168 41 159M200 182C182 182 168 168 159 159M18 0C18 18 32 32 41 41M182 0C182 18 168 32 159 41M18 200C18 182 32 168 41 159M182 200C182 182 168 168 159 159' stroke-width='0.8' stroke-opacity='0.34'/%3E%3C/g%3E%3Cg transform='translate(100 100)' fill='none' stroke='%23c95b6e'%3E%3Ccircle r='63' stroke='%23f5c4ce' stroke-width='2.2' stroke-dasharray='0.1 12.37' stroke-linecap='round' stroke-opacity='0.48'/%3E%3Ccircle r='55' stroke-width='6.5' stroke-dasharray='0.1 14.3' stroke-linecap='round' stroke-opacity='0.22'/%3E%3Ccircle r='55' stroke-width='1.1' stroke-opacity='0.42'/%3E%3Ccircle r='47' stroke-width='0.9' stroke-dasharray='2 3.5' stroke-opacity='0.45'/%3E%3Ccircle r='16' stroke='%23f5c4ce' stroke-width='2.1' stroke-dasharray='0.1 6.18' stroke-linecap='round' stroke-opacity='0.48'/%3E%3Ccircle r='11' fill='%23c95b6e' fill-opacity='0.24' stroke-width='1' stroke-opacity='0.52'/%3E%3Ccircle r='4.5' fill='%23f5c4ce' fill-opacity='0.44' stroke='none'/%3E%3Cg%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c95b6e' fill-opacity='0.22' stroke-width='1.1' stroke-opacity='0.52'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23f5c4ce' stroke-width='0.8' stroke-opacity='0.48'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.46'/%3E%3C/g%3E%3Cg transform='rotate(90)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c95b6e' fill-opacity='0.22' stroke-width='1.1' stroke-opacity='0.52'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23f5c4ce' stroke-width='0.8' stroke-opacity='0.48'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.46'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c95b6e' fill-opacity='0.22' stroke-width='1.1' stroke-opacity='0.52'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23f5c4ce' stroke-width='0.8' stroke-opacity='0.48'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.46'/%3E%3C/g%3E%3Cg transform='rotate(270)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c95b6e' fill-opacity='0.22' stroke-width='1.1' stroke-opacity='0.52'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23f5c4ce' stroke-width='0.8' stroke-opacity='0.48'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.46'/%3E%3C/g%3E%3Cg transform='rotate(45)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c95b6e' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.48'/%3E%3Cpath d='M0-18L0-39' stroke='%23f5c4ce' stroke-width='0.75' stroke-opacity='0.45'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.4'/%3E%3C/g%3E%3Cg transform='rotate(135)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c95b6e' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.48'/%3E%3Cpath d='M0-18L0-39' stroke='%23f5c4ce' stroke-width='0.75' stroke-opacity='0.45'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.4'/%3E%3C/g%3E%3Cg transform='rotate(225)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c95b6e' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.48'/%3E%3Cpath d='M0-18L0-39' stroke='%23f5c4ce' stroke-width='0.75' stroke-opacity='0.45'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.4'/%3E%3C/g%3E%3Cg transform='rotate(315)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c95b6e' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.48'/%3E%3Cpath d='M0-18L0-39' stroke='%23f5c4ce' stroke-width='0.75' stroke-opacity='0.45'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.4'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23f5c4ce' fill-opacity='0.28' stroke='%23c95b6e' stroke-width='0.85' stroke-opacity='0.48'%3E%3Cg transform='translate(41 41) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23f5c4ce' fill-opacity='0.6'/%3E%3C/g%3E%3Cg transform='translate(159 41) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23f5c4ce' fill-opacity='0.6'/%3E%3C/g%3E%3Cg transform='translate(41 159) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23f5c4ce' fill-opacity='0.6'/%3E%3C/g%3E%3Cg transform='translate(159 159) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23f5c4ce' fill-opacity='0.6'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23c95b6e'%3E%3Cg%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.24'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.48'/%3E%3Ccircle r='18' stroke='%23f5c4ce' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.46'/%3E%3Ccircle r='6' fill='%23f5c4ce' fill-opacity='0.36' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 0)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.24'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.48'/%3E%3Ccircle r='18' stroke='%23f5c4ce' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.46'/%3E%3Ccircle r='6' fill='%23f5c4ce' fill-opacity='0.36' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(0 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.24'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.48'/%3E%3Ccircle r='18' stroke='%23f5c4ce' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.46'/%3E%3Ccircle r='6' fill='%23f5c4ce' fill-opacity='0.36' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.24'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.48'/%3E%3Ccircle r='18' stroke='%23f5c4ce' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.46'/%3E%3Ccircle r='6' fill='%23f5c4ce' fill-opacity='0.36' stroke='none'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23c95b6e' fill-opacity='0.2' stroke='%23c95b6e' stroke-width='0.85' stroke-opacity='0.44'%3E%3Cpath d='M6 6C18 10 26 20 26 26C20 26 10 18 6 6Z'/%3E%3Cpath d='M194 6C182 10 174 20 174 26C180 26 190 18 194 6Z'/%3E%3Cpath d='M6 194C18 190 26 180 26 174C20 174 10 182 6 194Z'/%3E%3Cpath d='M194 194C182 190 174 180 174 174C180 174 190 182 194 194Z'/%3E%3C/g%3E%3Cg fill='%23f5c4ce' fill-opacity='0.3' stroke='%23c95b6e' stroke-width='0.85' stroke-opacity='0.44'%3E%3Cpath d='M90 0Q100 18 110 0Z'/%3E%3Cpath d='M90 200Q100 182 110 200Z'/%3E%3Cpath d='M0 90Q18 100 0 110Z'/%3E%3Cpath d='M200 90Q182 100 200 110Z'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 12L12 0 24 12 12 24Z' fill='none' stroke='%23c95b6e' stroke-width='0.6' stroke-opacity='0.24'/%3E%3Cpath d='M0 0L24 24M24 0L0 24' fill='none' stroke='%23f5c4ce' stroke-width='0.35' stroke-opacity='0.14'/%3E%3Ccircle cx='12' cy='12' r='0.95' fill='%23f5c4ce' fill-opacity='0.18'/%3E%3Ccircle cx='0' cy='0' r='0.95' fill='%23f5c4ce' fill-opacity='0.18'/%3E%3Ccircle cx='24' cy='0' r='0.95' fill='%23f5c4ce' fill-opacity='0.18'/%3E%3Ccircle cx='0' cy='24' r='0.95' fill='%23f5c4ce' fill-opacity='0.18'/%3E%3Ccircle cx='24' cy='24' r='0.95' fill='%23f5c4ce' fill-opacity='0.18'/%3E%3C/svg%3E");
+      background-size: cover, 220px 220px, 22px 22px;
+    }
+
+    .home-title {
+      font-size: clamp(3.3rem, 7.6vw, 5.5rem);
+      color: var(--cream-text);
+      text-shadow: 0 3px 22px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 224, 198, 0.28);
+      margin-bottom: 0.2rem;
+    }
+
+    .home-subtitle {
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.1vw, 1.4rem);
+      color: #faefe3;
+      letter-spacing: 0.04em;
+      margin-bottom: 2.1rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .envelope-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transform: rotate(-2deg);
+      filter: drop-shadow(0 26px 40px rgba(18, 2, 6, 0.68));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-btn:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.03);
+    }
+
+    .envelope-btn .env-flap {
+      transform-origin: 185px 10px;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .envelope-btn.opening .env-flap {
+      transform: scaleY(-0.55) translateY(-16px);
+    }
+
+    .tap-hint {
+      margin-top: 1.7rem;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #faefe3;
+      letter-spacing: 0.05em;
+      animation: softPulse 2.1s infinite ease-in-out;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.62; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    /* =====================================================================
+       2. MENÚ DE SORPRESAS (#screen-hub) — ENCAJE CHANTILLY MALVA ROSADO
+    ===================================================================== */
+    #screen-hub {
+      background-color: #703943;
+      background-image:
+        radial-gradient(ellipse at center, rgba(164, 94, 106, 0.42) 0%, rgba(118, 60, 70, 0.36) 54%, rgba(68, 28, 36, 0.86) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23e3a3b0'%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='7.5' stroke-opacity='0.14'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='1.3' stroke-opacity='0.44'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke='%23fff0f3' stroke-width='2.1' stroke-dasharray='0.1 7.8' stroke-linecap='round' stroke-opacity='0.42'/%3E%3Cpath d='M100 10C134 25 175 66 190 100C175 134 134 175 100 190C66 175 25 134 10 100C25 66 66 25 100 10Z' stroke-width='0.9' stroke-dasharray='3 3.5' stroke-opacity='0.38'/%3E%3Cpath d='M0 18C18 18 32 32 41 41M200 18C182 18 168 32 159 41M0 182C18 182 32 168 41 159M200 182C182 182 168 168 159 159M18 0C18 18 32 32 41 41M182 0C182 18 168 32 159 41M18 200C18 182 32 168 41 159M182 200C182 182 168 168 159 159' stroke-width='0.8' stroke-opacity='0.3'/%3E%3C/g%3E%3Cg transform='translate(100 100)' fill='none' stroke='%23e3a3b0'%3E%3Ccircle r='63' stroke='%23fff0f3' stroke-width='2.2' stroke-dasharray='0.1 12.37' stroke-linecap='round' stroke-opacity='0.42'/%3E%3Ccircle r='55' stroke-width='6.5' stroke-dasharray='0.1 14.3' stroke-linecap='round' stroke-opacity='0.2'/%3E%3Ccircle r='55' stroke-width='1.1' stroke-opacity='0.38'/%3E%3Ccircle r='47' stroke-width='0.9' stroke-dasharray='2 3.5' stroke-opacity='0.4'/%3E%3Ccircle r='16' stroke='%23fff0f3' stroke-width='2.1' stroke-dasharray='0.1 6.18' stroke-linecap='round' stroke-opacity='0.42'/%3E%3Ccircle r='11' fill='%23e3a3b0' fill-opacity='0.2' stroke-width='1' stroke-opacity='0.46'/%3E%3Ccircle r='4.5' fill='%23fff0f3' fill-opacity='0.38' stroke='none'/%3E%3Cg%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23e3a3b0' fill-opacity='0.2' stroke-width='1.1' stroke-opacity='0.46'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23fff0f3' stroke-width='0.8' stroke-opacity='0.42'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.4'/%3E%3C/g%3E%3Cg transform='rotate(90)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23e3a3b0' fill-opacity='0.2' stroke-width='1.1' stroke-opacity='0.46'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23fff0f3' stroke-width='0.8' stroke-opacity='0.42'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.4'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23e3a3b0' fill-opacity='0.2' stroke-width='1.1' stroke-opacity='0.46'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23fff0f3' stroke-width='0.8' stroke-opacity='0.42'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.4'/%3E%3C/g%3E%3Cg transform='rotate(270)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23e3a3b0' fill-opacity='0.2' stroke-width='1.1' stroke-opacity='0.46'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23fff0f3' stroke-width='0.8' stroke-opacity='0.42'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.4'/%3E%3C/g%3E%3Cg transform='rotate(45)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23e3a3b0' fill-opacity='0.16' stroke-width='1' stroke-opacity='0.42'/%3E%3Cpath d='M0-18L0-39' stroke='%23fff0f3' stroke-width='0.75' stroke-opacity='0.4'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.36'/%3E%3C/g%3E%3Cg transform='rotate(135)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23e3a3b0' fill-opacity='0.16' stroke-width='1' stroke-opacity='0.42'/%3E%3Cpath d='M0-18L0-39' stroke='%23fff0f3' stroke-width='0.75' stroke-opacity='0.4'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.36'/%3E%3C/g%3E%3Cg transform='rotate(225)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23e3a3b0' fill-opacity='0.16' stroke-width='1' stroke-opacity='0.42'/%3E%3Cpath d='M0-18L0-39' stroke='%23fff0f3' stroke-width='0.75' stroke-opacity='0.4'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.36'/%3E%3C/g%3E%3Cg transform='rotate(315)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23e3a3b0' fill-opacity='0.16' stroke-width='1' stroke-opacity='0.42'/%3E%3Cpath d='M0-18L0-39' stroke='%23fff0f3' stroke-width='0.75' stroke-opacity='0.4'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.36'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23fff0f3' fill-opacity='0.24' stroke='%23e3a3b0' stroke-width='0.85' stroke-opacity='0.42'%3E%3Cg transform='translate(41 41) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23fff0f3' fill-opacity='0.52'/%3E%3C/g%3E%3Cg transform='translate(159 41) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23fff0f3' fill-opacity='0.52'/%3E%3C/g%3E%3Cg transform='translate(41 159) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23fff0f3' fill-opacity='0.52'/%3E%3C/g%3E%3Cg transform='translate(159 159) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23fff0f3' fill-opacity='0.52'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23e3a3b0'%3E%3Cg%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.22'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.42'/%3E%3Ccircle r='18' stroke='%23fff0f3' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.4'/%3E%3Ccircle r='6' fill='%23fff0f3' fill-opacity='0.32' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 0)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.22'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.42'/%3E%3Ccircle r='18' stroke='%23fff0f3' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.4'/%3E%3Ccircle r='6' fill='%23fff0f3' fill-opacity='0.32' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(0 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.22'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.42'/%3E%3Ccircle r='18' stroke='%23fff0f3' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.4'/%3E%3Ccircle r='6' fill='%23fff0f3' fill-opacity='0.32' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.22'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.42'/%3E%3Ccircle r='18' stroke='%23fff0f3' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.4'/%3E%3Ccircle r='6' fill='%23fff0f3' fill-opacity='0.32' stroke='none'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23e3a3b0' fill-opacity='0.18' stroke='%23e3a3b0' stroke-width='0.85' stroke-opacity='0.4'%3E%3Cpath d='M6 6C18 10 26 20 26 26C20 26 10 18 6 6Z'/%3E%3Cpath d='M194 6C182 10 174 20 174 26C180 26 190 18 194 6Z'/%3E%3Cpath d='M6 194C18 190 26 180 26 174C20 174 10 182 6 194Z'/%3E%3Cpath d='M194 194C182 190 174 180 174 174C180 174 190 182 194 194Z'/%3E%3C/g%3E%3Cg fill='%23fff0f3' fill-opacity='0.26' stroke='%23e3a3b0' stroke-width='0.85' stroke-opacity='0.4'%3E%3Cpath d='M90 0Q100 18 110 0Z'/%3E%3Cpath d='M90 200Q100 182 110 200Z'/%3E%3Cpath d='M0 90Q18 100 0 110Z'/%3E%3Cpath d='M200 90Q182 100 200 110Z'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 12L12 0 24 12 12 24Z' fill='none' stroke='%23e3a3b0' stroke-width='0.55' stroke-opacity='0.22'/%3E%3Cpath d='M0 0L24 24M24 0L0 24' fill='none' stroke='%23fff0f3' stroke-width='0.35' stroke-opacity='0.12'/%3E%3Ccircle cx='12' cy='12' r='0.95' fill='%23fff0f3' fill-opacity='0.16'/%3E%3Ccircle cx='0' cy='0' r='0.95' fill='%23fff0f3' fill-opacity='0.16'/%3E%3Ccircle cx='24' cy='0' r='0.95' fill='%23fff0f3' fill-opacity='0.16'/%3E%3Ccircle cx='0' cy='24' r='0.95' fill='%23fff0f3' fill-opacity='0.16'/%3E%3Ccircle cx='24' cy='24' r='0.95' fill='%23fff0f3' fill-opacity='0.16'/%3E%3C/svg%3E");
+      background-size: cover, 220px 220px, 22px 22px;
+    }
+
+    .hub-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      color: var(--cream-text);
+      text-shadow: 0 3px 18px rgba(38, 10, 16, 0.45);
+      margin-bottom: 2.8rem;
+      max-width: 940px;
+    }
+
+    .hub-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(1.2rem, 3.2vw, 3rem);
+      width: 100%;
+      max-width: 1120px;
+      flex-wrap: wrap;
+    }
+
+    .hub-item {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--cream-text);
+      padding: 0.2rem;
+      filter: drop-shadow(0 16px 22px rgba(32, 8, 14, 0.42));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .hub-item:hover {
+      transform: translateY(-10px) scale(1.07);
+      filter: drop-shadow(0 24px 30px rgba(32, 8, 14, 0.56)) drop-shadow(0 0 18px rgba(255, 228, 218, 0.32));
+    }
+
+    .hub-icon-slot {
+      width: 132px;
+      height: 134px;
+    }
+
+    .hub-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      letter-spacing: 0.04em;
+      color: var(--cream-text);
+      opacity: 0.9;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+      transition: opacity 0.25s ease;
+    }
+
+    .hub-item:hover .hub-label {
+      opacity: 1;
+    }
+
+    /* =====================================================================
+       3. CARTA (#screen-letter) — "A Letter Just for You"
+    ===================================================================== */
+    #screen-letter {
+      background-color: #5e131d;
+      background-image:
+        radial-gradient(ellipse at 52% 45%, rgba(148, 32, 48, 0.36) 0%, rgba(94, 19, 29, 0.30) 56%, rgba(36, 6, 12, 0.88) 100%),
+        repeating-linear-gradient(45deg, rgba(255, 225, 225, 0.025) 0px, rgba(255, 225, 225, 0.025) 1px, transparent 1px, transparent 5px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23c95f70'%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='7.5' stroke-opacity='0.14'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='1.3' stroke-opacity='0.46'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke='%23f2c4cc' stroke-width='2.1' stroke-dasharray='0.1 7.8' stroke-linecap='round' stroke-opacity='0.45'/%3E%3Cpath d='M100 10C134 25 175 66 190 100C175 134 134 175 100 190C66 175 25 134 10 100C25 66 66 25 100 10Z' stroke-width='0.9' stroke-dasharray='3 3.5' stroke-opacity='0.4'/%3E%3Cpath d='M0 18C18 18 32 32 41 41M200 18C182 18 168 32 159 41M0 182C18 182 32 168 41 159M200 182C182 182 168 168 159 159M18 0C18 18 32 32 41 41M182 0C182 18 168 32 159 41M18 200C18 182 32 168 41 159M182 200C182 182 168 168 159 159' stroke-width='0.8' stroke-opacity='0.32'/%3E%3C/g%3E%3Cg transform='translate(100 100)' fill='none' stroke='%23c95f70'%3E%3Ccircle r='63' stroke='%23f2c4cc' stroke-width='2.2' stroke-dasharray='0.1 12.37' stroke-linecap='round' stroke-opacity='0.44'/%3E%3Ccircle r='55' stroke-width='6.5' stroke-dasharray='0.1 14.3' stroke-linecap='round' stroke-opacity='0.22'/%3E%3Ccircle r='55' stroke-width='1.1' stroke-opacity='0.4'/%3E%3Ccircle r='47' stroke-width='0.9' stroke-dasharray='2 3.5' stroke-opacity='0.42'/%3E%3Ccircle r='16' stroke='%23f2c4cc' stroke-width='2.1' stroke-dasharray='0.1 6.18' stroke-linecap='round' stroke-opacity='0.44'/%3E%3Ccircle r='11' fill='%23c95f70' fill-opacity='0.22' stroke-width='1' stroke-opacity='0.5'/%3E%3Ccircle r='4.5' fill='%23f2c4cc' fill-opacity='0.4' stroke='none'/%3E%3Cg%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c95f70' fill-opacity='0.2' stroke-width='1.1' stroke-opacity='0.48'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23f2c4cc' stroke-width='0.8' stroke-opacity='0.44'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.42'/%3E%3C/g%3E%3Cg transform='rotate(90)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c95f70' fill-opacity='0.2' stroke-width='1.1' stroke-opacity='0.48'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23f2c4cc' stroke-width='0.8' stroke-opacity='0.44'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.42'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c95f70' fill-opacity='0.2' stroke-width='1.1' stroke-opacity='0.48'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23f2c4cc' stroke-width='0.8' stroke-opacity='0.44'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.42'/%3E%3C/g%3E%3Cg transform='rotate(270)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c95f70' fill-opacity='0.2' stroke-width='1.1' stroke-opacity='0.48'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23f2c4cc' stroke-width='0.8' stroke-opacity='0.44'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.95' stroke-opacity='0.42'/%3E%3C/g%3E%3Cg transform='rotate(45)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c95f70' fill-opacity='0.16' stroke-width='1' stroke-opacity='0.44'/%3E%3Cpath d='M0-18L0-39' stroke='%23f2c4cc' stroke-width='0.75' stroke-opacity='0.42'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.38'/%3E%3C/g%3E%3Cg transform='rotate(135)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c95f70' fill-opacity='0.16' stroke-width='1' stroke-opacity='0.44'/%3E%3Cpath d='M0-18L0-39' stroke='%23f2c4cc' stroke-width='0.75' stroke-opacity='0.42'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.38'/%3E%3C/g%3E%3Cg transform='rotate(225)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c95f70' fill-opacity='0.16' stroke-width='1' stroke-opacity='0.44'/%3E%3Cpath d='M0-18L0-39' stroke='%23f2c4cc' stroke-width='0.75' stroke-opacity='0.42'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.38'/%3E%3C/g%3E%3Cg transform='rotate(315)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c95f70' fill-opacity='0.16' stroke-width='1' stroke-opacity='0.44'/%3E%3Cpath d='M0-18L0-39' stroke='%23f2c4cc' stroke-width='0.75' stroke-opacity='0.42'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.8' stroke-opacity='0.38'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23f2c4cc' fill-opacity='0.26' stroke='%23c95f70' stroke-width='0.85' stroke-opacity='0.45'%3E%3Cg transform='translate(41 41) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23f2c4cc' fill-opacity='0.55'/%3E%3C/g%3E%3Cg transform='translate(159 41) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23f2c4cc' fill-opacity='0.55'/%3E%3C/g%3E%3Cg transform='translate(41 159) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23f2c4cc' fill-opacity='0.55'/%3E%3C/g%3E%3Cg transform='translate(159 159) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.3' fill='%23f2c4cc' fill-opacity='0.55'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23c95f70'%3E%3Cg%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.22'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.44'/%3E%3Ccircle r='18' stroke='%23f2c4cc' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.42'/%3E%3Ccircle r='6' fill='%23f2c4cc' fill-opacity='0.34' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 0)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.22'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.44'/%3E%3Ccircle r='18' stroke='%23f2c4cc' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.42'/%3E%3Ccircle r='6' fill='%23f2c4cc' fill-opacity='0.34' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(0 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.22'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.44'/%3E%3Ccircle r='18' stroke='%23f2c4cc' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.42'/%3E%3Ccircle r='6' fill='%23f2c4cc' fill-opacity='0.34' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.22'/%3E%3Ccircle r='26' stroke-width='1.1' stroke-opacity='0.44'/%3E%3Ccircle r='18' stroke='%23f2c4cc' stroke-width='1' stroke-dasharray='2 3.5' stroke-opacity='0.42'/%3E%3Ccircle r='6' fill='%23f2c4cc' fill-opacity='0.34' stroke='none'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23c95f70' fill-opacity='0.18' stroke='%23c95f70' stroke-width='0.85' stroke-opacity='0.4'%3E%3Cpath d='M6 6C18 10 26 20 26 26C20 26 10 18 6 6Z'/%3E%3Cpath d='M194 6C182 10 174 20 174 26C180 26 190 18 194 6Z'/%3E%3Cpath d='M6 194C18 190 26 180 26 174C20 174 10 182 6 194Z'/%3E%3Cpath d='M194 194C182 190 174 180 174 174C180 174 190 182 194 194Z'/%3E%3C/g%3E%3Cg fill='%23f2c4cc' fill-opacity='0.28' stroke='%23c95f70' stroke-width='0.85' stroke-opacity='0.4'%3E%3Cpath d='M90 0Q100 18 110 0Z'/%3E%3Cpath d='M90 200Q100 182 110 200Z'/%3E%3Cpath d='M0 90Q18 100 0 110Z'/%3E%3Cpath d='M200 90Q182 100 200 110Z'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 12L12 0 24 12 12 24Z' fill='none' stroke='%23c95f70' stroke-width='0.55' stroke-opacity='0.2'/%3E%3Cpath d='M0 0L24 24M24 0L0 24' fill='none' stroke='%23f2c4cc' stroke-width='0.35' stroke-opacity='0.12'/%3E%3Ccircle cx='12' cy='12' r='0.9' fill='%23f2c4cc' fill-opacity='0.15'/%3E%3Ccircle cx='0' cy='0' r='0.9' fill='%23f2c4cc' fill-opacity='0.15'/%3E%3Ccircle cx='24' cy='0' r='0.9' fill='%23f2c4cc' fill-opacity='0.15'/%3E%3Ccircle cx='0' cy='24' r='0.9' fill='%23f2c4cc' fill-opacity='0.15'/%3E%3Ccircle cx='24' cy='24' r='0.9' fill='%23f2c4cc' fill-opacity='0.15'/%3E%3C/svg%3E");
+      background-size: cover, auto, 210px 210px, 22px 22px;
+      justify-content: center;
+      overflow: hidden;
+      padding: 1.5rem 1.4rem 4.1rem;
+    }
+
+    .letter-title {
+      width: min(1020px, 94vw);
+      padding-left: 205px;
+      font-size: clamp(2.5rem, 4.9vw, 3.85rem);
+      color: var(--cream-text);
+      margin-bottom: 0.15rem;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.52);
+      z-index: 6;
+      flex-shrink: 0;
+    }
+
+    .letter-scroll-hint {
+      width: min(1020px, 94vw);
+      padding-left: 205px;
+      font-style: italic;
+      font-size: 0.94rem;
+      color: rgba(250, 239, 227, 0.82);
+      text-align: center;
+      margin-bottom: 0.95rem;
+      letter-spacing: 0.03em;
+      z-index: 6;
+      flex-shrink: 0;
+    }
+
+    .letter-stage {
+      position: relative;
+      width: min(1020px, 94vw);
+      height: min(430px, 64vh);
+      min-height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 205px;
+      flex-shrink: 0;
+    }
+
+    /* Sobre borgoña abierto con solapa de encaje festoneada */
+    .letter-env-lace {
+      position: absolute;
+      left: 6px;
+      top: -32px;
+      width: 332px;
+      transform: rotate(-11deg);
+      z-index: 2;
+      filter: drop-shadow(0 24px 32px rgba(18, 2, 6, 0.62));
+      pointer-events: none;
+    }
+
+    /* Lirios rosados frontales sobre el sobre y el borde izquierdo de la carta */
+    .letter-lilies-slot {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-42%);
+      width: 326px;
+      height: min(316px, 48vh);
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    .letter-card-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      height: 100%;
+      z-index: 4;
+      filter: drop-shadow(0 22px 36px rgba(20, 2, 6, 0.62));
+    }
+
+    /* Borde festoneado escalable en CSS puro (mantiene ondas circulares a cualquier altura) */
+    .letter-scallop-bg {
+      position: absolute;
+      inset: 0;
+      background: #fbf6ee;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .letter-scallop-bg::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      background-image:
+        radial-gradient(circle at 12px 12px, #fbf6ee 12px, transparent 12.6px),
+        radial-gradient(circle at 12px 12px, #fbf6ee 12px, transparent 12.6px),
+        radial-gradient(circle at 12px 12px, #fbf6ee 12px, transparent 12.6px),
+        radial-gradient(circle at 12px 12px, #fbf6ee 12px, transparent 12.6px),
+        radial-gradient(circle at 11px 12px, #fbf6ee 12px, transparent 12.6px),
+        radial-gradient(circle at 11px 2px, #fbf6ee 12px, transparent 12.6px);
+      background-size:
+        24px 24px,
+        24px 24px,
+        24px 24px,
+        24px 24px,
+        22px 14px,
+        22px 14px;
+      background-position:
+        left top,
+        right top,
+        left bottom,
+        right bottom,
+        center top,
+        center bottom;
+      background-repeat:
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        repeat-x,
+        repeat-x;
+    }
+
+    .letter-scallop-bg::after {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      background-image:
+        radial-gradient(circle at 12px 11px, #fbf6ee 12px, transparent 12.6px),
+        radial-gradient(circle at 2px 11px, #fbf6ee 12px, transparent 12.6px);
+      background-size: 14px 22px, 14px 22px;
+      background-position: left center, right center;
+      background-repeat: repeat-y, repeat-y;
+    }
+
+    .letter-card-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 2.2rem 1.65rem 2.15rem 10rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .letter-gold-border {
+      position: absolute;
+      inset: 14px;
+      border: 1.5px dotted #cbb37c;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mini-bow {
+      position: absolute;
+      width: 24px;
+      height: 17px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .mini-bow.tl { top: 7px; left: 7px; transform: rotate(-28deg); }
+    .mini-bow.tr { top: 7px; right: 7px; transform: rotate(28deg); }
+    .mini-bow.bl { bottom: 7px; left: 7px; transform: rotate(-152deg); }
+    .mini-bow.br { bottom: 7px; right: 7px; transform: rotate(152deg); }
+
+    /* Solo el texto dentro de la hoja blanca tiene scroll vertical */
+    .letter-text {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 0.25rem 0.9rem 0.65rem 0;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      color: var(--ink-dark);
+      font-size: clamp(1.02rem, 1.24vw, 1.15rem);
+      line-height: 1.66;
+      text-align: left;
+      overflow-wrap: break-word;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(190, 152, 92, 0.58) rgba(218, 198, 178, 0.24);
+    }
+
+    .letter-text::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .letter-text::-webkit-scrollbar-track {
+      background: rgba(218, 198, 178, 0.24);
+      border-radius: 999px;
+    }
+
+    .letter-text::-webkit-scrollbar-thumb {
+      background: rgba(190, 152, 92, 0.58);
+      border-radius: 999px;
+    }
+
+    .letter-text::-webkit-scrollbar-thumb:hover {
+      background: rgba(164, 124, 62, 0.82);
+    }
+
+    .letter-text .greeting {
+      font-weight: 600;
+      font-size: clamp(1.08rem, 1.32vw, 1.22rem);
+      line-height: 1.56;
+      margin-bottom: 0.95rem;
+      color: #4f131c;
+    }
+
+    .letter-text p {
+      margin-bottom: 0.95rem;
+    }
+
+    .letter-text .letter-closing {
+      margin-top: 1.2rem;
+      margin-bottom: 0;
+      padding-top: 0.85rem;
+      border-top: 1px dotted rgba(203, 179, 124, 0.85);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.06rem, 1.28vw, 1.2rem);
+      color: #6b1a28;
+      text-align: right;
+    }
+
+    /* =====================================================================
+       4. FLORES (#screen-flowers) — "Flowers for you"
+    ===================================================================== */
+    #screen-flowers {
+      background-color: #543633;
+      background-image:
+        radial-gradient(ellipse at 50% 46%, rgba(120, 75, 71, 0.48) 0%, rgba(84, 54, 51, 0.36) 55%, rgba(36, 18, 17, 0.88) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23c9959c'%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='7' stroke-opacity='0.1'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='1.2' stroke-opacity='0.3'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke='%23edd0d4' stroke-width='2' stroke-dasharray='0.1 7.8' stroke-linecap='round' stroke-opacity='0.3'/%3E%3Cpath d='M100 10C134 25 175 66 190 100C175 134 134 175 100 190C66 175 25 134 10 100C25 66 66 25 100 10Z' stroke-width='0.9' stroke-dasharray='3 3.5' stroke-opacity='0.28'/%3E%3Cpath d='M0 18C18 18 32 32 41 41M200 18C182 18 168 32 159 41M0 182C18 182 32 168 41 159M200 182C182 182 168 168 159 159M18 0C18 18 32 32 41 41M182 0C182 18 168 32 159 41M18 200C18 182 32 168 41 159M182 200C182 182 168 168 159 159' stroke-width='0.8' stroke-opacity='0.22'/%3E%3C/g%3E%3Cg transform='translate(100 100)' fill='none' stroke='%23c9959c'%3E%3Ccircle r='63' stroke='%23edd0d4' stroke-width='2' stroke-dasharray='0.1 12.37' stroke-linecap='round' stroke-opacity='0.3'/%3E%3Ccircle r='55' stroke-width='6' stroke-dasharray='0.1 14.3' stroke-linecap='round' stroke-opacity='0.16'/%3E%3Ccircle r='55' stroke-width='1' stroke-opacity='0.28'/%3E%3Ccircle r='47' stroke-width='0.85' stroke-dasharray='2 3.5' stroke-opacity='0.3'/%3E%3Ccircle r='16' stroke='%23edd0d4' stroke-width='2' stroke-dasharray='0.1 6.18' stroke-linecap='round' stroke-opacity='0.3'/%3E%3Ccircle r='11' fill='%23c9959c' fill-opacity='0.16' stroke-width='1' stroke-opacity='0.34'/%3E%3Ccircle r='4.5' fill='%23edd0d4' fill-opacity='0.28' stroke='none'/%3E%3Cg%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c9959c' fill-opacity='0.14' stroke-width='1' stroke-opacity='0.32'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23edd0d4' stroke-width='0.75' stroke-opacity='0.3'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg transform='rotate(90)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c9959c' fill-opacity='0.14' stroke-width='1' stroke-opacity='0.32'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23edd0d4' stroke-width='0.75' stroke-opacity='0.3'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c9959c' fill-opacity='0.14' stroke-width='1' stroke-opacity='0.32'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23edd0d4' stroke-width='0.75' stroke-opacity='0.3'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg transform='rotate(270)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c9959c' fill-opacity='0.14' stroke-width='1' stroke-opacity='0.32'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23edd0d4' stroke-width='0.75' stroke-opacity='0.3'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg transform='rotate(45)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c9959c' fill-opacity='0.12' stroke-width='0.95' stroke-opacity='0.3'/%3E%3Cpath d='M0-18L0-39' stroke='%23edd0d4' stroke-width='0.7' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg transform='rotate(135)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c9959c' fill-opacity='0.12' stroke-width='0.95' stroke-opacity='0.3'/%3E%3Cpath d='M0-18L0-39' stroke='%23edd0d4' stroke-width='0.7' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg transform='rotate(225)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c9959c' fill-opacity='0.12' stroke-width='0.95' stroke-opacity='0.3'/%3E%3Cpath d='M0-18L0-39' stroke='%23edd0d4' stroke-width='0.7' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg transform='rotate(315)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c9959c' fill-opacity='0.12' stroke-width='0.95' stroke-opacity='0.3'/%3E%3Cpath d='M0-18L0-39' stroke='%23edd0d4' stroke-width='0.7' stroke-opacity='0.28'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23edd0d4' fill-opacity='0.18' stroke='%23c9959c' stroke-width='0.8' stroke-opacity='0.3'%3E%3Cg transform='translate(41 41) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%23edd0d4' fill-opacity='0.36'/%3E%3C/g%3E%3Cg transform='translate(159 41) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%23edd0d4' fill-opacity='0.36'/%3E%3C/g%3E%3Cg transform='translate(41 159) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%23edd0d4' fill-opacity='0.36'/%3E%3C/g%3E%3Cg transform='translate(159 159) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%23edd0d4' fill-opacity='0.36'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23c9959c'%3E%3Cg%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.16'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.3'/%3E%3Ccircle r='18' stroke='%23edd0d4' stroke-width='0.9' stroke-dasharray='2 3.5' stroke-opacity='0.28'/%3E%3Ccircle r='6' fill='%23edd0d4' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 0)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.16'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.3'/%3E%3Ccircle r='18' stroke='%23edd0d4' stroke-width='0.9' stroke-dasharray='2 3.5' stroke-opacity='0.28'/%3E%3Ccircle r='6' fill='%23edd0d4' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(0 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.16'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.3'/%3E%3Ccircle r='18' stroke='%23edd0d4' stroke-width='0.9' stroke-dasharray='2 3.5' stroke-opacity='0.28'/%3E%3Ccircle r='6' fill='%23edd0d4' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.16'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.3'/%3E%3Ccircle r='18' stroke='%23edd0d4' stroke-width='0.9' stroke-dasharray='2 3.5' stroke-opacity='0.28'/%3E%3Ccircle r='6' fill='%23edd0d4' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23edd0d4' fill-opacity='0.2' stroke='%23c9959c' stroke-width='0.8' stroke-opacity='0.28'%3E%3Cpath d='M90 0Q100 18 110 0Z'/%3E%3Cpath d='M90 200Q100 182 110 200Z'/%3E%3Cpath d='M0 90Q18 100 0 110Z'/%3E%3Cpath d='M200 90Q182 100 200 110Z'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 12L12 0 24 12 12 24Z' fill='none' stroke='%23c9959c' stroke-width='0.5' stroke-opacity='0.14'/%3E%3Cpath d='M0 0L24 24M24 0L0 24' fill='none' stroke='%23edd0d4' stroke-width='0.3' stroke-opacity='0.09'/%3E%3Ccircle cx='12' cy='12' r='0.9' fill='%23edd0d4' fill-opacity='0.1'/%3E%3C/svg%3E");
+      background-size: cover, 230px 230px, 22px 22px;
+    }
+
+    .flowers-title {
+      font-size: clamp(2.8rem, 5.4vw, 4.3rem);
+      color: var(--cream-text);
+      margin-bottom: 0.65rem;
+      z-index: 6;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .flowers-grid {
+      position: relative;
+      width: min(1220px, 96vw);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.15rem;
+      align-items: center;
+      z-index: 4;
+    }
+
+    .pol-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .pol-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pol-col.left .pol-row { justify-content: flex-end; }
+    .pol-col.left .pol-caption { text-align: right; }
+    .pol-col.right .pol-row { justify-content: flex-start; }
+    .pol-col.right .pol-caption { text-align: left; }
+
+    .pol-caption {
+      font-style: italic;
+      font-size: clamp(0.88rem, 1.06vw, 0.98rem);
+      line-height: 1.44;
+      color: #fbf3ea;
+      max-width: 196px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+    }
+
+    .polaroid {
+      position: relative;
+      flex-shrink: 0;
+      width: 148px;
+      background: #fdf9f4;
+      padding: 8px 8px 22px;
+      border-radius: 2px;
+      box-shadow: 0 14px 28px rgba(18, 6, 4, 0.54);
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:hover {
+      transform: scale(1.06) rotate(0deg) !important;
+      z-index: 15;
+    }
+
+    .polaroid::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 50px;
+      height: 16px;
+      background: rgba(218, 192, 144, 0.78);
+      border-left: 1px dashed rgba(145, 118, 72, 0.45);
+      border-right: 1px dashed rgba(145, 118, 72, 0.45);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+      z-index: 3;
+    }
+
+    .polaroid-photo {
+      width: 100%;
+      aspect-ratio: 1.12 / 1;
+      overflow: hidden;
+      background: #462d28;
+    }
+
+    .bouquet-center-slot {
+      width: clamp(295px, 27vw, 362px);
+      height: clamp(355px, 34vw, 434px);
+      z-index: 5;
+    }
+
+    .pink-star {
+      position: absolute;
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+      animation: starGlow 4s infinite ease-in-out;
+    }
+
+    @keyframes starGlow {
+      0%, 100% { opacity: 0.88; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* =====================================================================
+       5. CANCIONES (#screen-songs) — "Songs that remind me of you"
+    ===================================================================== */
+    #screen-songs {
+      background-color: #471117;
+      background-image:
+        radial-gradient(ellipse at 52% 46%, rgba(132, 34, 48, 0.36) 0%, rgba(36, 6, 12, 0.72) 100%),
+        repeating-linear-gradient(
+          180deg,
+          #601c22 0px,
+          #55161c 6px,
+          #471117 12px,
+          #2c080c 14px,
+          #2c080c 16px
+        );
+    }
+
+    .songs-torn-paper {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: clamp(235px, 27vw, 360px);
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 24px rgba(18, 3, 6, 0.5));
+    }
+
+    .songs-gingham-bow {
+      position: absolute;
+      top: 42px;
+      right: clamp(120px, 15vw, 224px);
+      width: 116px;
+      transform: rotate(-10deg);
+      z-index: 7;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    .songs-gingham-patch {
+      position: absolute;
+      bottom: -8px;
+      left: -8px;
+      width: clamp(195px, 23vw, 295px);
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.48));
+    }
+
+    .songs-patch-tape {
+      position: absolute;
+      bottom: 88px;
+      left: 44px;
+      width: 112px;
+      height: 22px;
+      background: rgba(238, 224, 198, 0.78);
+      transform: rotate(22deg);
+      z-index: 4;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    .songs-pink-ribbon-tail {
+      position: absolute;
+      bottom: 130px;
+      left: -6px;
+      width: 44px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.38));
+    }
+
+    .songs-cream-button {
+      position: absolute;
+      bottom: -18px;
+      left: 25%;
+      width: 58px;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.42));
+    }
+
+    .songs-wax-seal-corner {
+      position: absolute;
+      bottom: 34px;
+      right: -12px;
+      width: 96px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+    }
+
+    .songs-gold-star {
+      position: absolute;
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.42));
+    }
+
+    .songs-container {
+      position: relative;
+      width: min(1100px, 94vw);
+      z-index: 6;
+    }
+
+    .songs-title {
+      font-size: clamp(2.4rem, 4.9vw, 3.85rem);
+      color: var(--cream-text);
+      text-align: left;
+      margin-bottom: 1.25rem;
+      padding-left: 0.4rem;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .songs-layout {
+      display: grid;
+      grid-template-columns: 1.12fr 0.98fr;
+      gap: 2.3rem;
+      align-items: center;
+    }
+
+    .song-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+
+    .song-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.46rem 0.85rem 0.46rem 0.45rem;
+      border-radius: 6px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255, 248, 240, 0.16);
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .song-row:hover {
+      background: rgba(255, 248, 240, 0.09);
+      transform: translateX(4px);
+    }
+
+    .song-row.is-active {
+      background: rgba(248, 224, 158, 0.18);
+      border-bottom-color: rgba(248, 224, 158, 0.72);
+    }
+
+    .song-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: var(--gold-light);
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .song-thumb {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 248, 240, 0.72);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      background: #2f181c;
+    }
+
+    .song-info strong {
+      display: block;
+      font-size: 1.08rem;
+      color: var(--cream-text);
+    }
+
+    .song-info span {
+      display: block;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #f4e6d8;
+      opacity: 0.92;
+    }
+
+    .vinyl-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .vinyl-showcase {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 118px;
+      cursor: pointer;
+    }
+
+    .feature-photo-sleeve {
+      position: relative;
+      width: 276px;
+      height: 276px;
+      background: #f5ede5;
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.66);
+      z-index: 4;
+      overflow: hidden;
+      border: 2px solid rgba(255, 250, 244, 0.85);
+    }
+
+    .vinyl-record {
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%) translateX(0);
+      width: 262px;
+      height: 262px;
+      z-index: 3;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.72));
+    }
+
+    .vinyl-showcase.is-playing .vinyl-record {
+      transform: translateY(-50%) translateX(18px);
+    }
+
+    .vinyl-spin {
+      width: 100%;
+      height: 100%;
+      animation: recordSpin 9s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-showcase.is-playing .vinyl-spin {
+      animation-play-state: running;
+    }
+
+    @keyframes recordSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .player-bar {
+      margin-top: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.72rem;
+      background: rgba(34, 6, 12, 0.76);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(248, 224, 158, 0.48);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      width: min(355px, 90vw);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+    }
+
+    .player-ctrl-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-light);
+      background: rgba(248, 224, 158, 0.18);
+      color: var(--cream-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .player-ctrl-btn:hover {
+      background: rgba(248, 224, 158, 0.35);
+      transform: scale(1.06);
+    }
+
+    .player-track-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .player-track-title {
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--cream-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 3px;
+    }
+
+    .player-progress {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 248, 240, 0.22);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .player-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f2b7c7, #f8e09e);
+      transition: width 0.25s linear;
+    }
+
+    /* =====================================================================
+       6. RAZONES (#screen-reasons) — "Reasons Why I Love You"
+    ===================================================================== */
+    #screen-reasons {
+      background: #f1e5d6;
+      justify-content: flex-start;
+      padding-top: 1.5rem;
+    }
+
+    .reasons-bg {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .reasons-wall {
+      flex: 0 0 71%;
+      background-color: #f1e5d6;
+      background-image:
+        radial-gradient(ellipse at 50% 42%, rgba(255, 252, 246, 0.42) 0%, rgba(241, 229, 214, 0.18) 60%, rgba(168, 150, 128, 0.24) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23a89174'%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='7.5' stroke-opacity='0.12'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='1.2' stroke-opacity='0.38'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke='%238c7356' stroke-width='2' stroke-dasharray='0.1 7.8' stroke-linecap='round' stroke-opacity='0.36'/%3E%3Cpath d='M100 10C134 25 175 66 190 100C175 134 134 175 100 190C66 175 25 134 10 100C25 66 66 25 100 10Z' stroke-width='0.9' stroke-dasharray='3 3.5' stroke-opacity='0.34'/%3E%3Cpath d='M0 18C18 18 32 32 41 41M200 18C182 18 168 32 159 41M0 182C18 182 32 168 41 159M200 182C182 182 168 168 159 159M18 0C18 18 32 32 41 41M182 0C182 18 168 32 159 41M18 200C18 182 32 168 41 159M182 200C182 182 168 168 159 159' stroke-width='0.8' stroke-opacity='0.26'/%3E%3C/g%3E%3Cg transform='translate(100 100)' fill='none' stroke='%23a89174'%3E%3Ccircle r='63' stroke='%238c7356' stroke-width='2' stroke-dasharray='0.1 12.37' stroke-linecap='round' stroke-opacity='0.36'/%3E%3Ccircle r='55' stroke-width='6.5' stroke-dasharray='0.1 14.3' stroke-linecap='round' stroke-opacity='0.18'/%3E%3Ccircle r='55' stroke-width='1' stroke-opacity='0.34'/%3E%3Ccircle r='47' stroke-width='0.9' stroke-dasharray='2 3.5' stroke-opacity='0.36'/%3E%3Ccircle r='16' stroke='%238c7356' stroke-width='2' stroke-dasharray='0.1 6.18' stroke-linecap='round' stroke-opacity='0.36'/%3E%3Ccircle r='11' fill='%23a89174' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.4'/%3E%3Ccircle r='4.5' fill='%238c7356' fill-opacity='0.34' stroke='none'/%3E%3Cg%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23a89174' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.4'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%238c7356' stroke-width='0.8' stroke-opacity='0.36'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.34'/%3E%3C/g%3E%3Cg transform='rotate(90)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23a89174' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.4'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%238c7356' stroke-width='0.8' stroke-opacity='0.36'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.34'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23a89174' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.4'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%238c7356' stroke-width='0.8' stroke-opacity='0.36'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.34'/%3E%3C/g%3E%3Cg transform='rotate(270)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23a89174' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.4'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%238c7356' stroke-width='0.8' stroke-opacity='0.36'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.34'/%3E%3C/g%3E%3Cg transform='rotate(45)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23a89174' fill-opacity='0.14' stroke-width='0.95' stroke-opacity='0.36'/%3E%3Cpath d='M0-18L0-39' stroke='%238c7356' stroke-width='0.7' stroke-opacity='0.34'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.75' stroke-opacity='0.3'/%3E%3C/g%3E%3Cg transform='rotate(135)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23a89174' fill-opacity='0.14' stroke-width='0.95' stroke-opacity='0.36'/%3E%3Cpath d='M0-18L0-39' stroke='%238c7356' stroke-width='0.7' stroke-opacity='0.34'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.75' stroke-opacity='0.3'/%3E%3C/g%3E%3Cg transform='rotate(225)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23a89174' fill-opacity='0.14' stroke-width='0.95' stroke-opacity='0.36'/%3E%3Cpath d='M0-18L0-39' stroke='%238c7356' stroke-width='0.7' stroke-opacity='0.34'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.75' stroke-opacity='0.3'/%3E%3C/g%3E%3Cg transform='rotate(315)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23a89174' fill-opacity='0.14' stroke-width='0.95' stroke-opacity='0.36'/%3E%3Cpath d='M0-18L0-39' stroke='%238c7356' stroke-width='0.7' stroke-opacity='0.34'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.75' stroke-opacity='0.3'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%238c7356' fill-opacity='0.22' stroke='%23a89174' stroke-width='0.8' stroke-opacity='0.36'%3E%3Cg transform='translate(41 41) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%238c7356' fill-opacity='0.44'/%3E%3C/g%3E%3Cg transform='translate(159 41) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%238c7356' fill-opacity='0.44'/%3E%3C/g%3E%3Cg transform='translate(41 159) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%238c7356' fill-opacity='0.44'/%3E%3C/g%3E%3Cg transform='translate(159 159) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%238c7356' fill-opacity='0.44'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23a89174'%3E%3Cg%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.18'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.36'/%3E%3Ccircle r='18' stroke='%238c7356' stroke-width='0.95' stroke-dasharray='2 3.5' stroke-opacity='0.34'/%3E%3Ccircle r='6' fill='%238c7356' fill-opacity='0.28' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 0)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.18'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.36'/%3E%3Ccircle r='18' stroke='%238c7356' stroke-width='0.95' stroke-dasharray='2 3.5' stroke-opacity='0.34'/%3E%3Ccircle r='6' fill='%238c7356' fill-opacity='0.28' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(0 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.18'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.36'/%3E%3Ccircle r='18' stroke='%238c7356' stroke-width='0.95' stroke-dasharray='2 3.5' stroke-opacity='0.34'/%3E%3Ccircle r='6' fill='%238c7356' fill-opacity='0.28' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.18'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.36'/%3E%3Ccircle r='18' stroke='%238c7356' stroke-width='0.95' stroke-dasharray='2 3.5' stroke-opacity='0.34'/%3E%3Ccircle r='6' fill='%238c7356' fill-opacity='0.28' stroke='none'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23a89174' fill-opacity='0.15' stroke='%23a89174' stroke-width='0.8' stroke-opacity='0.32'%3E%3Cpath d='M6 6C18 10 26 20 26 26C20 26 10 18 6 6Z'/%3E%3Cpath d='M194 6C182 10 174 20 174 26C180 26 190 18 194 6Z'/%3E%3Cpath d='M6 194C18 190 26 180 26 174C20 174 10 182 6 194Z'/%3E%3Cpath d='M194 194C182 190 174 180 174 174C180 174 190 182 194 194Z'/%3E%3C/g%3E%3Cg fill='%238c7356' fill-opacity='0.22' stroke='%23a89174' stroke-width='0.8' stroke-opacity='0.32'%3E%3Cpath d='M90 0Q100 18 110 0Z'/%3E%3Cpath d='M90 200Q100 182 110 200Z'/%3E%3Cpath d='M0 90Q18 100 0 110Z'/%3E%3Cpath d='M200 90Q182 100 200 110Z'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 12L12 0 24 12 12 24Z' fill='none' stroke='%23a89174' stroke-width='0.55' stroke-opacity='0.16'/%3E%3Cpath d='M0 0L24 24M24 0L0 24' fill='none' stroke='%238c7356' stroke-width='0.3' stroke-opacity='0.1'/%3E%3Ccircle cx='12' cy='12' r='0.85' fill='%238c7356' fill-opacity='0.12'/%3E%3C/svg%3E");
+      background-size: cover, 200px 200px, 22px 22px;
+    }
+
+    .reasons-rail {
+      flex: 0 0 20px;
+      background: linear-gradient(180deg, #7e513c 0%, #5a3425 32%, #311910 58%, #653c2a 80%, #24110a 100%);
+      box-shadow: 0 6px 14px rgba(24, 10, 5, 0.4);
+      z-index: 2;
+    }
+
+    .reasons-wainscot {
+      flex: 1;
+      background: linear-gradient(180deg, #5a3425 0%, #432418 55%, #301910 100%);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 22px;
+      padding: 18px 28px 22px;
+    }
+
+    .walnut-panel {
+      position: relative;
+      border: 3px solid #2c160e;
+      box-shadow:
+        inset 0 0 0 2px #7a4c39,
+        inset 0 0 0 7px #4a281b,
+        inset 0 0 0 9px #29140c,
+        inset 0 0 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .reasons-title {
+      position: relative;
+      z-index: 6;
+      font-size: clamp(2.5rem, 5vw, 3.95rem);
+      color: #21100a;
+      margin-bottom: 0.72rem;
+      text-shadow: 0 1px 0 rgba(255, 250, 240, 0.62);
+    }
+
+    .reasons-stage {
+      position: relative;
+      z-index: 6;
+      width: min(1210px, 96vw);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .reasons-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .reason-pill {
+      background: linear-gradient(180deg, #faf6f1 0%, #e6ddd4 100%);
+      border: 2px solid #49231d;
+      border-radius: 999px;
+      padding: 0.56rem 1.25rem;
+      color: var(--ink-dark);
+      font-style: italic;
+      font-size: clamp(0.86rem, 1.04vw, 0.96rem);
+      line-height: 1.32;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(42, 22, 14, 0.16);
+      max-width: 325px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .reason-pill:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 18px rgba(42, 22, 14, 0.24);
+    }
+
+    .r-l1 { align-self: flex-end; margin-right: 12px; }
+    .r-l2 { align-self: flex-start; margin-left: 8px; }
+    .r-l3 { align-self: flex-end; margin-right: 4px; }
+    .r-l4 { align-self: flex-start; margin-left: 0; }
+    .r-l5 { align-self: flex-end; margin-right: 18px; transform: translateY(10px); }
+
+    .r-r1 { align-self: flex-start; margin-left: 16px; }
+    .r-r2 { align-self: flex-end; margin-right: 0; }
+    .r-r3 { align-self: flex-start; margin-left: 6px; }
+    .r-r4 { align-self: flex-end; margin-right: 12px; }
+    .r-r5 { align-self: flex-start; margin-left: 0; transform: translateY(16px); }
+
+    .mirror-assembly {
+      position: relative;
+      width: 266px;
+      height: 365px;
+      margin-top: 26px;
+      filter: drop-shadow(0 22px 32px rgba(24, 10, 6, 0.48));
+      z-index: 7;
+    }
+
+    .mirror-photo-oval {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 176px;
+      height: 236px;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 1;
+      background: #4f3932;
+    }
+
+    .mirror-frame-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #screen-reasons .nav-back {
+      color: var(--cream-text);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    /* =====================================================================
+       7. DESEOS (#screen-wishes) — "Wishes for you"
+    ===================================================================== */
+    #screen-wishes {
+      background: #f5e8e5;
+      justify-content: flex-start;
+      padding-top: 1.25rem;
+    }
+
+    .wishes-bg {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wishes-wall {
+      flex: 0 0 81%;
+      background-color: #f5e8e5;
+      background-image:
+        radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, 0.46) 0%, rgba(245, 232, 229, 0.25) 55%, rgba(215, 190, 188, 0.34) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23c9939e'%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='7.5' stroke-opacity='0.12'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke-width='1.2' stroke-opacity='0.36'/%3E%3Cpath d='M100 0C140 16 184 60 200 100C184 140 140 184 100 200C60 184 16 140 0 100C16 60 60 16 100 0Z' stroke='%23b07280' stroke-width='2' stroke-dasharray='0.1 7.8' stroke-linecap='round' stroke-opacity='0.32'/%3E%3Cpath d='M100 10C134 25 175 66 190 100C175 134 134 175 100 190C66 175 25 134 10 100C25 66 66 25 100 10Z' stroke-width='0.9' stroke-dasharray='3 3.5' stroke-opacity='0.3'/%3E%3Cpath d='M0 18C18 18 32 32 41 41M200 18C182 18 168 32 159 41M0 182C18 182 32 168 41 159M200 182C182 182 168 168 159 159M18 0C18 18 32 32 41 41M182 0C182 18 168 32 159 41M18 200C18 182 32 168 41 159M182 200C182 182 168 168 159 159' stroke-width='0.8' stroke-opacity='0.24'/%3E%3C/g%3E%3Cg transform='translate(100 100)' fill='none' stroke='%23c9939e'%3E%3Ccircle r='63' stroke='%23b07280' stroke-width='2' stroke-dasharray='0.1 12.37' stroke-linecap='round' stroke-opacity='0.32'/%3E%3Ccircle r='55' stroke-width='6.5' stroke-dasharray='0.1 14.3' stroke-linecap='round' stroke-opacity='0.16'/%3E%3Ccircle r='55' stroke-width='1' stroke-opacity='0.32'/%3E%3Ccircle r='47' stroke-width='0.9' stroke-dasharray='2 3.5' stroke-opacity='0.34'/%3E%3Ccircle r='16' stroke='%23b07280' stroke-width='2' stroke-dasharray='0.1 6.18' stroke-linecap='round' stroke-opacity='0.32'/%3E%3Ccircle r='11' fill='%23c9939e' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.38'/%3E%3Ccircle r='4.5' fill='%23b07280' fill-opacity='0.3' stroke='none'/%3E%3Cg%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c9939e' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.38'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23b07280' stroke-width='0.8' stroke-opacity='0.32'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.32'/%3E%3C/g%3E%3Cg transform='rotate(90)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c9939e' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.38'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23b07280' stroke-width='0.8' stroke-opacity='0.32'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.32'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c9939e' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.38'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23b07280' stroke-width='0.8' stroke-opacity='0.32'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.32'/%3E%3C/g%3E%3Cg transform='rotate(270)'%3E%3Cpath d='M0-12C-10-20-12-36 0-48C12-36 10-20 0-12Z' fill='%23c9939e' fill-opacity='0.18' stroke-width='1' stroke-opacity='0.38'/%3E%3Cpath d='M0-19C-4-25-4-34 0-40C4-34 4-25 0-19Z' stroke='%23b07280' stroke-width='0.8' stroke-opacity='0.32'/%3E%3Cpath d='M-5-46C-16-54-26-44-16-35M5-46C16-54 26-44 16-35' stroke-width='0.9' stroke-opacity='0.32'/%3E%3C/g%3E%3Cg transform='rotate(45)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c9939e' fill-opacity='0.14' stroke-width='0.95' stroke-opacity='0.34'/%3E%3Cpath d='M0-18L0-39' stroke='%23b07280' stroke-width='0.7' stroke-opacity='0.3'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.75' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg transform='rotate(135)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c9939e' fill-opacity='0.14' stroke-width='0.95' stroke-opacity='0.34'/%3E%3Cpath d='M0-18L0-39' stroke='%23b07280' stroke-width='0.7' stroke-opacity='0.3'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.75' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg transform='rotate(225)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c9939e' fill-opacity='0.14' stroke-width='0.95' stroke-opacity='0.34'/%3E%3Cpath d='M0-18L0-39' stroke='%23b07280' stroke-width='0.7' stroke-opacity='0.3'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.75' stroke-opacity='0.28'/%3E%3C/g%3E%3Cg transform='rotate(315)'%3E%3Cpath d='M0-13C-8-22-9-35 0-44C9-35 8-22 0-13Z' fill='%23c9939e' fill-opacity='0.14' stroke-width='0.95' stroke-opacity='0.34'/%3E%3Cpath d='M0-18L0-39' stroke='%23b07280' stroke-width='0.7' stroke-opacity='0.3'/%3E%3Cpath d='M-4-30C-12-32-16-42-8-46M4-30C12-32 16-42 8-46' stroke-width='0.75' stroke-opacity='0.28'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23b07280' fill-opacity='0.2' stroke='%23c9939e' stroke-width='0.8' stroke-opacity='0.34'%3E%3Cg transform='translate(41 41) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%23b07280' fill-opacity='0.4'/%3E%3C/g%3E%3Cg transform='translate(159 41) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%23b07280' fill-opacity='0.4'/%3E%3C/g%3E%3Cg transform='translate(41 159) rotate(45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%23b07280' fill-opacity='0.4'/%3E%3C/g%3E%3Cg transform='translate(159 159) rotate(-45)'%3E%3Cellipse cy='-7' rx='3.2' ry='6'/%3E%3Cellipse cy='7' rx='3.2' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='3.2'/%3E%3Cellipse cx='7' rx='6' ry='3.2'/%3E%3Ccircle r='2.2' fill='%23b07280' fill-opacity='0.4'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23c9939e'%3E%3Cg%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.16'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.34'/%3E%3Ccircle r='18' stroke='%23b07280' stroke-width='0.95' stroke-dasharray='2 3.5' stroke-opacity='0.3'/%3E%3Ccircle r='6' fill='%23b07280' fill-opacity='0.26' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 0)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.16'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.34'/%3E%3Ccircle r='18' stroke='%23b07280' stroke-width='0.95' stroke-dasharray='2 3.5' stroke-opacity='0.3'/%3E%3Ccircle r='6' fill='%23b07280' fill-opacity='0.26' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(0 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.16'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.34'/%3E%3Ccircle r='18' stroke='%23b07280' stroke-width='0.95' stroke-dasharray='2 3.5' stroke-opacity='0.3'/%3E%3Ccircle r='6' fill='%23b07280' fill-opacity='0.26' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(200 200)'%3E%3Ccircle r='34' stroke-width='4.5' stroke-dasharray='0.1 13.25' stroke-linecap='round' stroke-opacity='0.16'/%3E%3Ccircle r='26' stroke-width='1' stroke-opacity='0.34'/%3E%3Ccircle r='18' stroke='%23b07280' stroke-width='0.95' stroke-dasharray='2 3.5' stroke-opacity='0.3'/%3E%3Ccircle r='6' fill='%23b07280' fill-opacity='0.26' stroke='none'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23c9939e' fill-opacity='0.14' stroke='%23c9939e' stroke-width='0.8' stroke-opacity='0.3'%3E%3Cpath d='M6 6C18 10 26 20 26 26C20 26 10 18 6 6Z'/%3E%3Cpath d='M194 6C182 10 174 20 174 26C180 26 190 18 194 6Z'/%3E%3Cpath d='M6 194C18 190 26 180 26 174C20 174 10 182 6 194Z'/%3E%3Cpath d='M194 194C182 190 174 180 174 174C180 174 190 182 194 194Z'/%3E%3C/g%3E%3Cg fill='%23b07280' fill-opacity='0.2' stroke='%23c9939e' stroke-width='0.8' stroke-opacity='0.3'%3E%3Cpath d='M90 0Q100 18 110 0Z'/%3E%3Cpath d='M90 200Q100 182 110 200Z'/%3E%3Cpath d='M0 90Q18 100 0 110Z'/%3E%3Cpath d='M200 90Q182 100 200 110Z'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 12L12 0 24 12 12 24Z' fill='none' stroke='%23c9939e' stroke-width='0.55' stroke-opacity='0.16'/%3E%3Cpath d='M0 0L24 24M24 0L0 24' fill='none' stroke='%23b07280' stroke-width='0.3' stroke-opacity='0.1'/%3E%3Ccircle cx='12' cy='12' r='0.85' fill='%23b07280' fill-opacity='0.12'/%3E%3C/svg%3E");
+      background-size: cover, 200px 200px, 22px 22px;
+    }
+
+    .wishes-rail {
+      flex: 0 0 14px;
+      background: linear-gradient(180deg, #f8f2ee 0%, #dfd2cc 52%, #c9b8b2 100%);
+      box-shadow: 0 3px 8px rgba(100, 82, 78, 0.2);
+      z-index: 2;
+    }
+
+    .wishes-wainscot {
+      flex: 1;
+      background: #e5d8d2;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 16px;
+      padding: 12px 20px;
+    }
+
+    .cream-panel {
+      border: 2px solid #cbbab4;
+      box-shadow: inset 0 0 0 4px #eee4df, inset 0 0 0 6px #d2c1bb;
+      background: rgba(255, 252, 249, 0.42);
+    }
+
+    .wishes-title {
+      position: relative;
+      z-index: 6;
+      font-size: clamp(2.6rem, 5.2vw, 4.1rem);
+      color: var(--ink-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .wishes-stage {
+      position: relative;
+      z-index: 6;
+      width: min(1190px, 96vw);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.4rem;
+      align-items: center;
+    }
+
+    .wishes-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .wish-card {
+      position: relative;
+      padding: 1.12rem 1.48rem;
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .wish-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .wish-card-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      filter: drop-shadow(0 6px 12px rgba(140, 100, 108, 0.16));
+      pointer-events: none;
+    }
+
+    .wish-card-text {
+      position: relative;
+      z-index: 2;
+      font-style: italic;
+      font-size: clamp(0.88rem, 1.06vw, 0.98rem);
+      line-height: 1.44;
+      color: var(--ink-dark);
+    }
+
+    .wish-orchid {
+      position: absolute;
+      top: -12px;
+      right: -10px;
+      width: 44px;
+      height: 44px;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 5px rgba(120, 62, 76, 0.28));
+    }
+
+    .wish-butterfly {
+      position: absolute;
+      bottom: -14px;
+      left: -16px;
+      width: 54px;
+      height: 44px;
+      z-index: 5;
+      pointer-events: none;
+      transition: transform 0.3s ease;
+    }
+
+    .wish-card:hover .wish-butterfly {
+      transform: scale(1.12) rotate(-6deg);
+    }
+
+    .jar-center-slot {
+      width: clamp(275px, 24.5vw, 336px);
+      height: clamp(345px, 31vw, 418px);
+      z-index: 5;
+      transform: translateY(8px);
+    }
+
+    #screen-wishes .nav-back {
+      color: var(--ink-dark);
+      bottom: 1.1rem;
+    }
+
+    /* =====================================================================
+       PANEL DISCRETO "Adjuntar imágenes"
+    ===================================================================== */
+    #attach-toggle-btn {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 224, 158, 0.62);
+      background: rgba(46, 10, 18, 0.84);
+      backdrop-filter: blur(8px);
+      color: var(--cream-text);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      z-index: 9400;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      opacity: 0.78;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #attach-toggle-btn:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    #drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 3, 7, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 9500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    #drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #attach-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(460px, 95vw);
+      height: 100vh;
+      background: rgba(42, 10, 18, 0.97);
+      backdrop-filter: blur(14px);
+      border-left: 1px solid rgba(248, 224, 158, 0.42);
+      box-shadow: -16px 0 42px rgba(0, 0, 0, 0.62);
+      color: var(--cream-text);
+      z-index: 9550;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #attach-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 0.95rem 1.25rem;
+      background: rgba(74, 16, 28, 0.92);
+      border-bottom: 1px solid rgba(248, 224, 158, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-head h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+    }
+
+    .drawer-close {
+      background: transparent;
+      border: none;
+      color: var(--cream-text);
+      font-size: 1.65rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .drawer-body {
+      padding: 1rem 1.15rem 2.2rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      font-size: 0.88rem;
+    }
+
+    .jump-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .chip-btn {
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 224, 158, 0.44);
+      background: rgba(255, 248, 240, 0.08);
+      color: var(--cream-text);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .chip-btn:hover {
+      background: rgba(248, 224, 158, 0.28);
+    }
+
+    .drawer-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem;
+      color: var(--gold-light);
+      border-bottom: 1px solid rgba(248, 224, 158, 0.22);
+      padding-bottom: 0.3rem;
+    }
+
+    .slot-card {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 248, 240, 0.14);
+      border-radius: 10px;
+      padding: 0.6rem;
+      display: flex;
+      gap: 0.68rem;
+      align-items: center;
+    }
+
+    .slot-thumb {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1px solid rgba(248, 224, 158, 0.38);
+      background-color: #2b1d20;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.08) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.08) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.08) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.08) 75%);
+      background-size: 10px 10px;
+      background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 0.66rem;
+      color: rgba(255, 248, 240, 0.65);
+    }
+
+    .slot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .slot-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .slot-meta strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--cream-text);
+    }
+
+    .slot-meta code {
+      display: inline-block;
+      margin: 2px 0 4px;
+      font-size: 0.7rem;
+      background: rgba(248, 224, 158, 0.16);
+      color: var(--gold-light);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .slot-actions {
+      display: flex;
+      gap: 0.34rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-sm {
+      padding: 0.24rem 0.56rem;
+      border-radius: 6px;
+      border: 1px solid rgba(248, 224, 158, 0.52);
+      background: rgba(248, 224, 158, 0.16);
+      color: var(--cream-text);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background: rgba(248, 224, 158, 0.32);
+    }
+
+    .btn-sm.danger {
+      background: rgba(168, 42, 62, 0.28);
+      border-color: rgba(242, 183, 199, 0.44);
+    }
+
+    .scale-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.38rem;
+      font-size: 0.72rem;
+      color: #f4e6d8;
+    }
+
+    .scale-row input[type="range"] {
+      flex: 1;
+      accent-color: #e6c15c;
+      height: 4px;
+    }
+
+    details.optional-photos {
+      border: 1px solid rgba(255, 248, 240, 0.18);
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    details.optional-photos summary {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .download-btn {
+      width: 100%;
+      padding: 0.74rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, #c1953f, #8f681f);
+      color: #fffaf0;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .drawer-note {
+      font-size: 0.78rem;
+      font-style: italic;
+      line-height: 1.44;
+      color: #f4e6d8;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2.5px solid var(--gold-light);
+    }
+
+    #toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      background: rgba(56, 12, 22, 0.95);
+      border: 1px solid var(--gold-light);
+      color: var(--cream-text);
+      padding: 0.48rem 1.2rem;
+      border-radius: 999px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.84rem;
+      z-index: 9900;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       RESPONSIVE (MÓVIL Y TABLET)
+    ===================================================================== */
+    @media (max-width: 900px) {
+      .screen {
+      #screen-letter {
+        justify-content: center;
+        overflow: hidden;
+        padding: 1.6rem 1.15rem 4.2rem;
+      }
+      .letter-title,
+      .letter-scroll-hint {
+        width: 100%;
+        padding-left: 0;
+        text-align: center;
+      }
+      .letter-stage {
+        width: 100%;
+        height: min(62vh, 450px);
+        min-height: 260px;
+        padding-left: 0;
+        flex-direction: column;
+        align-items: center;
+      }
+      .letter-env-lace, .letter-lilies-slot { display: none; }
+      .letter-card-wrap { width: 100%; max-width: 100%; height: 100%; min-height: 0; }
+      .letter-card-inner { height: 100%; min-height: 0; padding: 1.8rem 1.2rem 1.8rem 1.45rem; }
+      .letter-text { padding-right: 0.65rem; }
+      .letter-text .letter-closing { text-align: center; }
+      #screen-letter .nav-back {
+        position: absolute;
+        bottom: 1.15rem;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: 0;
+      }
+      #screen-letter .nav-back:hover { transform: translateX(-50%) translateY(-2px); }
+
+      .flowers-grid, .songs-layout, .reasons-stage, .wishes-stage {
+        grid-template-columns: 1fr;
+        gap: 1.45rem;
+      }
+      .bouquet-center-slot, .mirror-assembly, .jar-center-slot {
+        order: -1;
+        margin: 0 auto;
+        transform: none;
+      }
+      .pol-col.left .pol-row, .pol-col.right .pol-row {
+        justify-content: center;
+      }
+      .pol-col.left .pol-caption { text-align: left; }
+      .songs-title { text-align: center; padding-left: 0; }
+      .vinyl-showcase { padding-right: 54px; }
+      .feature-photo-sleeve { width: 205px; height: 205px; }
+      .vinyl-record { width: 195px; height: 195px; }
+      .reason-pill {
+        align-self: center !important;
+        margin: 0 !important;
+        transform: none !important;
+        max-width: 100%;
+      }
+      .songs-torn-paper, .songs-gingham-bow, .songs-gingham-patch,
+      .songs-patch-tape, .songs-pink-ribbon-tail, .songs-cream-button,
+      .songs-wax-seal-corner {
+        display: none;
+      }
+    }
+  </style>
+
+  <!-- Define image slot handlers in <head> before any <img> parses in <body> -->
+  <script>
+    window.onSlotLoad = function (img) {
+      if (!img) return;
+      const wrap = img.closest('.slot-wrap');
+      if (wrap) {
+        wrap.classList.add('is-loaded');
+        wrap.classList.remove('is-fallback');
+      }
+    };
+
+    window.onSlotError = function (img) {
+      if (!img) return;
+      const wrap = img.closest('.slot-wrap');
+      if (wrap) {
+        wrap.classList.add('is-fallback');
+        wrap.classList.remove('is-loaded');
+      }
+    };
+  </script>
+</head>
+<body>
+
+  <canvas id="dust-canvas"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       1. PORTADA (#screen-home)
+  ===================================================================== -->
+  <section id="screen-home" class="screen active">
+    <h1 class="home-title script-title">Happy New Year!</h1>
+    <p class="home-subtitle">A little something made just for you</p>
+
+    <button id="open-envelope-btn" class="envelope-btn" aria-label="Open envelope">
+      <svg width="370" height="236" viewBox="0 0 370 236" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="envBody" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8d2633" />
+            <stop offset="55%" stop-color="#701a25" />
+            <stop offset="100%" stop-color="#5a131c" />
+          </linearGradient>
+          <linearGradient id="envFlap" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#a32f3e" />
+            <stop offset="70%" stop-color="#7e1e2b" />
+            <stop offset="100%" stop-color="#5d141e" />
+          </linearGradient>
+          <radialGradient id="goldSeal" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#f8e09e" />
+            <stop offset="48%" stop-color="#cfa653" />
+            <stop offset="100%" stop-color="#b68a39" />
+          </radialGradient>
+        </defs>
+        <rect x="14" y="10" width="342" height="212" rx="6" fill="url(#envBody)" stroke="#d9b46c" stroke-opacity="0.58" stroke-width="1.2" />
+        <path d="M14 10 L185 126 L14 222 Z" fill="#631520" opacity="0.78" />
+        <path d="M356 10 L185 126 L356 222 Z" fill="#59121c" opacity="0.86" />
+        <path d="M14 222 Q185 108 356 222 Z" fill="#4f1019" stroke="rgba(255,220,175,0.3)" stroke-width="0.9" />
+        <g class="env-flap">
+          <path d="M14 10 L185 138 L356 10 Z" fill="rgba(12,2,4,0.38)" transform="translate(0,6)" />
+          <path d="M14 10 L185 136 L356 10 Z" fill="url(#envFlap)" stroke="rgba(248,224,158,0.52)" stroke-width="1" />
+        </g>
+        <!-- Sello de cera dorado con emblema botánico -->
+        <g filter="drop-shadow(0 6px 10px rgba(15,2,5,0.65))">
+          <path d="M185 92 c6-2 12 2 18 1 6-1 10 4 14 8 4 4 9 7 9 13 0 6-2 11 0 16 2 6-2 12-6 16-4 4-6 10-13 11-6 1-11-2-17 1-6 3-13 1-17-2-5-3-11-3-15-8-3-5-1-11-4-16-2-5 0-12 2-17 2-5 7-9 13-11 5-2 10-8 16-10z" fill="url(#goldSeal)" stroke="#7a571c" stroke-width="1" />
+          <circle cx="185" cy="126" r="23" fill="none" stroke="#fff0be" stroke-width="1" opacity="0.72" />
+          <g fill="none" stroke="#6c4b14" stroke-width="1.35" stroke-linecap="round">
+            <path d="M185 140 V114" />
+            <path d="M185 129 C179 127 175 122 176 118 C180 118 184 123 185 129 Z" fill="#6c4b14" fill-opacity="0.28"/>
+            <path d="M185 126 C191 124 195 119 194 115 C190 115 186 120 185 126 Z" fill="#6c4b14" fill-opacity="0.28"/>
+            <circle cx="185" cy="112" r="2.6" fill="#6c4b14" />
+          </g>
+        </g>
+      </svg>
+    </button>
+
+    <p class="tap-hint">Tap to open!</p>
+  </section>
+
+  <!-- =====================================================================
+       2. MENÚ DE SORPRESAS (#screen-hub)
+  ===================================================================== -->
+  <section id="screen-hub" class="screen">
+    <h2 class="hub-title script-title">A handful of surprises made with love, just for you.</h2>
+
+    <div class="hub-row">
+      <!-- SLOT 1: icono-carta.png -->
+      <button class="hub-item" onclick="showScreen('screen-letter')">
+        <div class="hub-icon-slot slot-wrap" data-slot-wrap="icono-carta">
+          <!-- Imagen del icono de Carta (coloca icono-carta.png junto a index.html) -->
+          <img class="slot-img cutout" data-slot="icono-carta" src="icono-carta.png" alt="Carta" onload="onSlotLoad(this)" onerror="onSlotError(this)" />
+          <div class="slot-fallback" id="fb-icono-carta"></div>
+        </div>
+        <span class="hub-label">Carta</span>
+      </button>
+
+      <!-- SLOT 2: icono-flores.png -->
+      <button class="hub-item" onclick="showScreen('screen-flowers')">
+        <div class="hub-icon-slot slot-wrap" data-slot-wrap="icono-flores">
+          <!-- Imagen del icono de Flores (coloca icono-flores.png junto a index.html) -->
+          <img class="slot-img cutout" data-slot="icono-flores" src="icono-flores.png" alt="Flores" onload="onSlotLoad(this)" onerror="onSlotError(this)" />
+          <div class="slot-fallback" id="fb-icono-flores"></div>
+        </div>
+        <span class="hub-label">Flores</span>
+      </button>
+
+      <!-- SLOT 3: icono-canciones.png -->
+      <button class="hub-item" onclick="showScreen('screen-songs')">
+        <div class="hub-icon-slot slot-wrap" data-slot-wrap="icono-canciones">
+          <!-- Imagen del icono de Canciones (coloca icono-canciones.png junto a index.html) -->
+          <img class="slot-img cutout" data-slot="icono-canciones" src="icono-canciones.png" alt="Canciones" onload="onSlotLoad(this)" onerror="onSlotError(this)" />
+          <div class="slot-fallback" id="fb-icono-canciones"></div>
+        </div>
+        <span class="hub-label">Canciones</span>
+      </button>
+
+      <!-- SLOT 4: icono-razones.png -->
+      <button class="hub-item" onclick="showScreen('screen-reasons')">
+        <div class="hub-icon-slot slot-wrap" data-slot-wrap="icono-razones">
+          <!-- Imagen del icono de Razones (coloca icono-razones.png junto a index.html) -->
+          <img class="slot-img cutout" data-slot="icono-razones" src="icono-razones.png" alt="Razones" onload="onSlotLoad(this)" onerror="onSlotError(this)" />
+          <div class="slot-fallback" id="fb-icono-razones"></div>
+        </div>
+        <span class="hub-label">Razones</span>
+      </button>
+
+      <!-- SLOT 5: icono-deseos.png -->
+      <button class="hub-item" onclick="showScreen('screen-wishes')">
+        <div class="hub-icon-slot slot-wrap" data-slot-wrap="icono-deseos">
+          <!-- Imagen del icono de Deseos (coloca icono-deseos.png junto a index.html) -->
+          <img class="slot-img cutout" data-slot="icono-deseos" src="icono-deseos.png" alt="Deseos" onload="onSlotLoad(this)" onerror="onSlotError(this)" />
+          <div class="slot-fallback" id="fb-icono-deseos"></div>
+        </div>
+        <span class="hub-label">Deseos</span>
+      </button>
+    </div>
+
+    <button class="nav-back" onclick="showScreen('screen-home')">BACK</button>
+  </section>
+
+  <!-- =====================================================================
+       3. CARTA (#screen-letter)
+  ===================================================================== -->
+  <section id="screen-letter" class="screen">
+    <h2 class="letter-title script-title">A Letter Just for You</h2>
+    <p class="letter-scroll-hint">Desliza dentro de la carta para leerla completa</p>
+
+    <div class="letter-stage">
+      <!-- Sobre borgoña abierto con solapa de encaje festoneada -->
+      <svg class="letter-env-lace" viewBox="0 0 340 416" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lEnvBody" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#871928" />
+            <stop offset="55%" stop-color="#640f1b" />
+            <stop offset="100%" stop-color="#490a13" />
+          </linearGradient>
+          <linearGradient id="lEnvFlap" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#f7f0df" />
+            <stop offset="65%" stop-color="#ece1c9" />
+            <stop offset="100%" stop-color="#ded1b6" />
+          </linearGradient>
+          <g id="laceEdgeTrim">
+            <g fill="#9f7a70" stroke="#f5ece0" stroke-width="1.3">
+              <circle cx="10.5" cy="-3" r="10.5"/>
+              <circle cx="31.4" cy="-3" r="10.5"/>
+              <circle cx="52.3" cy="-3" r="10.5"/>
+              <circle cx="73.2" cy="-3" r="10.5"/>
+              <circle cx="94.1" cy="-3" r="10.5"/>
+              <circle cx="115.0" cy="-3" r="10.5"/>
+              <circle cx="135.9" cy="-3" r="10.5"/>
+              <circle cx="156.8" cy="-3" r="10.5"/>
+              <circle cx="177.7" cy="-3" r="10.5"/>
+              <circle cx="198.6" cy="-3" r="10.5"/>
+            </g>
+            <g fill="none" stroke="#f5ece0" stroke-width="1" stroke-dasharray="1.3 2.3">
+              <circle cx="10.5" cy="-3" r="7.2"/>
+              <circle cx="31.4" cy="-3" r="7.2"/>
+              <circle cx="52.3" cy="-3" r="7.2"/>
+              <circle cx="73.2" cy="-3" r="7.2"/>
+              <circle cx="94.1" cy="-3" r="7.2"/>
+              <circle cx="115.0" cy="-3" r="7.2"/>
+              <circle cx="135.9" cy="-3" r="7.2"/>
+              <circle cx="156.8" cy="-3" r="7.2"/>
+              <circle cx="177.7" cy="-3" r="7.2"/>
+              <circle cx="198.6" cy="-3" r="7.2"/>
+            </g>
+            <g fill="#5e131d">
+              <circle cx="10.5" cy="-5.2" r="2.6"/>
+              <circle cx="31.4" cy="-5.2" r="2.6"/>
+              <circle cx="52.3" cy="-5.2" r="2.6"/>
+              <circle cx="73.2" cy="-5.2" r="2.6"/>
+              <circle cx="94.1" cy="-5.2" r="2.6"/>
+              <circle cx="115.0" cy="-5.2" r="2.6"/>
+              <circle cx="135.9" cy="-5.2" r="2.6"/>
+              <circle cx="156.8" cy="-5.2" r="2.6"/>
+              <circle cx="177.7" cy="-5.2" r="2.6"/>
+              <circle cx="198.6" cy="-5.2" r="2.6"/>
+            </g>
+          </g>
+        </defs>
+        <!-- Solapa superior de encaje festoneada -->
+        <use href="#laceEdgeTrim" transform="translate(20,178) rotate(-44.23)" />
+        <use href="#laceEdgeTrim" transform="translate(170,32) rotate(44.23)" />
+        <circle cx="170" cy="24" r="10.5" fill="#9f7a70" stroke="#f5ece0" stroke-width="1.3" />
+        <circle cx="170" cy="22" r="2.6" fill="#5e131d" />
+        <!-- Interior crema de la solapa abierta -->
+        <polygon points="20,178 170,32 320,178" fill="url(#lEnvFlap)" stroke="#e4d6bf" stroke-width="1" />
+        <!-- Cuerpo borgoña del sobre -->
+        <rect x="20" y="176" width="300" height="226" rx="4" fill="url(#lEnvBody)" stroke="#470912" stroke-width="1" />
+        <path d="M20 176 L170 296 L320 176 Z" fill="rgba(22, 2, 6, 0.28)" />
+        <path d="M20 402 L170 282 L320 402 Z" fill="rgba(130, 26, 40, 0.34)" stroke="rgba(255, 224, 210, 0.08)" stroke-width="1" />
+      </svg>
+
+      <!-- SLOT 6: flores-carta.png -->
+      <div class="letter-lilies-slot slot-wrap" data-slot-wrap="flores-carta">
+        <!-- Lirios rosados frontales sobre el sobre y la carta (coloca flores-carta.png junto a index.html) -->
+        <img class="slot-img cutout" data-slot="flores-carta" src="flores-carta.png" alt="Flores de la carta" onload="onSlotLoad(this)" onerror="onSlotError(this)" />
+        <div class="slot-fallback" id="fb-flores-carta"></div>
+      </div>
+
+      <!-- Tarjeta festoneada escalable en los 4 lados -->
+      <div class="letter-card-wrap">
+        <div class="letter-scallop-bg" aria-hidden="true"></div>
+        <div class="letter-card-inner">
+          <div class="letter-gold-border"></div>
+          <svg class="mini-bow tl" viewBox="0 0 24 16"><path d="M12 8 C5 1 0 6 3 11 C6 15 10 10 12 8 Z M12 8 C19 1 24 6 21 11 C18 15 14 10 12 8 Z" fill="#e8a4b8"/><circle cx="12" cy="8" r="2.2" fill="#d47a96"/></svg>
+          <svg class="mini-bow tr" viewBox="0 0 24 16"><path d="M12 8 C5 1 0 6 3 11 C6 15 10 10 12 8 Z M12 8 C19 1 24 6 21 11 C18 15 14 10 12 8 Z" fill="#e8a4b8"/><circle cx="12" cy="8" r="2.2" fill="#d47a96"/></svg>
+          <svg class="mini-bow bl" viewBox="0 0 24 16"><path d="M12 8 C5 1 0 6 3 11 C6 15 10 10 12 8 Z M12 8 C19 1 24 6 21 11 C18 15 14 10 12 8 Z" fill="#e8a4b8"/><circle cx="12" cy="8" r="2.2" fill="#d47a96"/></svg>
+          <svg class="mini-bow br" viewBox="0 0 24 16"><path d="M12 8 C5 1 0 6 3 11 C6 15 10 10 12 8 Z M12 8 C19 1 24 6 21 11 C18 15 14 10 12 8 Z" fill="#e8a4b8"/><circle cx="12" cy="8" r="2.2" fill="#d47a96"/></svg>
+
+          <div class="letter-text">
+            <p class="greeting">Mi amor, si tuviera que agradecerle algo a la vida por este año, sin duda sería por haberte puesto en mi camino.</p>
+            <p>
+              No sé en qué momento llegaste a convertirte en una parte tan importante de mi vida, ni cómo una persona puede llegar a significar tanto en tan poco tiempo. Solo sé que, desde que apareciste, muchas cosas comenzaron a tener sentido. Llegaste sin que supiera cuánto te necesitaba y, sin darte cuenta, te convertiste en una de las razones más bonitas por las que sonrío cada día.
+            </p>
+            <p>
+              Este año tuvo momentos difíciles, días en los que quizá no sabía cómo continuar, momentos en los que la felicidad parecía estar un poquito más lejos. Pero entonces estabas tú. Con tu sonrisa, tus abrazos, tus palabras y esa manera tan tuya de hacerme sentir que todo podía estar bien. Fuiste esa alegría que llegó a mi vida para recordarme que todavía existían motivos para ser feliz, que siempre había algo bonito por lo que luchar y que, incluso en los días más complicados, valía la pena seguir adelante.
+            </p>
+            <p>
+              Quizá nunca alcances a imaginar lo mucho que me ayudaste a salir adelante este año. No solamente me hiciste feliz, también me diste tranquilidad, ilusión y ganas de vivir momentos que antes ni siquiera imaginaba. Y si alguna vez me preguntaran cuál fue uno de los regalos más bonitos que recibí este año, hablaría de ti, de nosotros y de todo lo que hemos ido construyendo.
+            </p>
+            <p>
+              Me encanta pensar en todas las casualidades que tuvieron que suceder para que nuestros caminos se encontraran. Entre tantas personas, tantos lugares y tantas historias posibles, tuve la fortuna de encontrarte a ti. Y ahora no quiero imaginar un futuro en el que no estés presente. Quiero seguir descubriéndote, conocer cada una de tus versiones, aprenderme tus gestos, acompañarte en tus sueños, celebrar tus logros, abrazarte en tus días difíciles y enamorarme de ti incluso en esos pequeños detalles que quizá tú misma no notas.
+            </p>
+            <p>
+              No quiero que seas solamente parte de mis recuerdos bonitos de este año; quiero que seas protagonista de muchísimos de los que todavía nos faltan por vivir. Quiero que algún día miremos hacia atrás y nos demos cuenta de todo lo que logramos juntos, de las dificultades que superamos, de las risas que compartimos y de todas las veces que decidimos quedarnos, elegirnos y seguir construyendo nuestro amor.
+            </p>
+            <p>
+              Y cuando pienso en el año que viene, y en todos los que vendrán después, mi deseo es tenerte a mi lado. Quiero seguir haciéndote feliz, cuidarte, consentirte, darte razones para sonreír y demostrarte que mi amor por ti no depende de un calendario ni de una fecha especial. Quiero que cada amanecer sea una nueva oportunidad para volver a enamorarte y que cada noche puedas dormir sabiendo que tienes a alguien que te ama con todo su corazón.
+            </p>
+            <p>
+              No sé qué nos tenga preparado el destino, pero sí sé lo que deseo: que la vida nos permita coincidir una y mil veces más, que podamos cumplir nuestros sueños de la mano, que nunca nos falten motivos para abrazarnos y que, aunque pasen los años y cambien tantas cosas, sigamos encontrando en el otro ese lugar al que siempre queremos volver.
+            </p>
+            <p>
+              Si existe algo parecido a la eternidad, quiero vivirla contigo. Quiero quererte en todas las estaciones, en todos los años, en todas las versiones de nosotros y en cada una de las vidas que pudieran existir. Quiero que nuestro amor no tenga un último capítulo, que sigamos eligiéndonos hasta que el infinito se quede corto y que nunca dejemos de hacernos felices, incluso con las cosas más sencillas.
+            </p>
+            <p>
+              Gracias por llegar, por quedarte, por quererme y por hacer de este año uno que jamás voy a olvidar. Gracias por ser mi alegría, mi tranquilidad y esa personita que consiguió iluminar tantos días de mi vida.
+            </p>
+            <p>
+              Y si hoy tuviera que pedir un solo deseo antes de que termine este año, no pediría más dinero, más suerte ni una vida perfecta. Te pediría a ti, una vez más. Te pediría que sigas aquí, que sigamos creciendo juntos y que la vida nos regale muchísimos años para amarnos.
+            </p>
+            <p>
+              Feliz año, mi amor. Que este sea solamente el primero de tantos años en los que pueda decir que tuve la suerte de vivirlos contigo.
+            </p>
+            <p>
+              Te amo por lo que eres, por lo que somos y por todo lo que todavía nos falta ser.
+            </p>
+            <p class="letter-closing">
+              Hoy, mañana, en todos nuestros futuros y hasta el infinito. Tú y yo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-back" onclick="showScreen('screen-hub')">BACK</button>
+  </section>
+
+  <!-- =====================================================================
+       4. FLORES (#screen-flowers)
+  ===================================================================== -->
+  <section id="screen-flowers" class="screen">
+    <svg class="pink-star" style="top:13%; right:34%; width:32px; transform:rotate(14deg);" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="#df7f9a"/></svg>
+    <svg class="pink-star" style="top:42%; left:24%; width:26px; transform:rotate(-16deg);" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="#d06e8c"/></svg>
+    <svg class="pink-star" style="bottom:23%; right:34%; width:30px; transform:rotate(10deg);" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="#e68ea6"/></svg>
+    <svg class="pink-star" style="bottom:13%; right:11%; width:34px; transform:rotate(-20deg);" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="#df7f9a"/></svg>
+
+    <h2 class="flowers-title script-title">Flowers for you</h2>
+
+    <div class="flowers-grid">
+      <div class="pol-col left" id="polaroids-left"></div>
+
+      <!-- SLOT 7: ramo-flores.png -->
+      <div class="bouquet-center-slot slot-wrap" data-slot-wrap="ramo-flores">
+        <!-- Ramo central de flores (coloca ramo-flores.png junto a index.html) -->
+        <img class="slot-img cutout" data-slot="ramo-flores" src="ramo-flores.png" alt="Ramo de flores" onload="onSlotLoad(this)" onerror="onSlotError(this)" />
+        <div class="slot-fallback" id="fb-ramo-flores"></div>
+      </div>
+
+      <div class="pol-col right" id="polaroids-right"></div>
+    </div>
+
+    <button class="nav-back" onclick="showScreen('screen-hub')">BACK</button>
+  </section>
+
+  <!-- =====================================================================
+       5. CANCIONES (#screen-songs)
+  ===================================================================== -->
+  <section id="screen-songs" class="screen">
+    <!-- Papel rasgado manuscrito -->
+    <svg class="songs-torn-paper" viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg">
+      <path d="M360 0 L360 264 Q300 260 250 232 Q210 218 188 180 Q150 156 128 118 Q94 92 66 56 Q34 32 10 0 Z" fill="#efe4d3" stroke="#cbbba6" stroke-width="1"/>
+      <g stroke="#a8947e" stroke-width="1" opacity="0.58">
+        <line x1="88" y1="36" x2="342" y2="28"/><line x1="118" y1="62" x2="342" y2="54"/>
+        <line x1="146" y1="88" x2="342" y2="80"/><line x1="176" y1="114" x2="342" y2="106"/>
+      </g>
+    </svg>
+
+    <!-- Lazo de cuadros vichy rojo y blanco -->
+    <svg class="songs-gingham-bow" viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="ginghamRed" width="10" height="10" patternUnits="userSpaceOnUse">
+          <rect width="10" height="10" fill="#fffaf5"/>
+          <rect width="5" height="10" fill="#b32438" fill-opacity="0.78"/>
+          <rect width="10" height="5" fill="#b32438" fill-opacity="0.78"/>
+        </pattern>
+      </defs>
+      <path d="M60 36 C32 6 6 20 14 42 C22 58 46 46 60 36 Z" fill="url(#ginghamRed)" stroke="#7a1524" stroke-width="0.9"/>
+      <path d="M60 36 C88 6 114 20 106 42 C98 58 74 46 60 36 Z" fill="url(#ginghamRed)" stroke="#7a1524" stroke-width="0.9"/>
+      <ellipse cx="60" cy="37" rx="8" ry="7" fill="url(#ginghamRed)" stroke="#7a1524" stroke-width="0.9"/>
+    </svg>
+
+    <!-- Estrellas doradas en el borde izquierdo -->
+    <svg class="songs-gold-star" style="top:6%; left:2%; width:56px; transform:rotate(-12deg);" viewBox="0 0 24 24"><path d="M12 1l3.2 6.8L22 9l-5 4.8L18.2 21 12 17.6 5.8 21 7 13.8 2 9l6.8-1.2z" fill="#e6c15c"/></svg>
+    <svg class="songs-gold-star" style="top:19%; left:14%; width:26px; transform:rotate(18deg);" viewBox="0 0 24 24"><path d="M12 1l3.2 6.8L22 9l-5 4.8L18.2 21 12 17.6 5.8 21 7 13.8 2 9l6.8-1.2z" fill="#f3e2c4"/></svg>
+    <svg class="songs-gold-star" style="top:36%; left:1.5%; width:68px; transform:rotate(10deg);" viewBox="0 0 24 24"><path d="M12 1l3.2 6.8L22 9l-5 4.8L18.2 21 12 17.6 5.8 21 7 13.8 2 9l6.8-1.2z" fill="#d9ad48"/></svg>
+
+    <!-- Parche vichy, cinta, listón rosa y botón crema -->
+    <svg class="songs-gingham-patch" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 24 L270 180 L0 180 Z" fill="url(#ginghamRed)" stroke="#d9c6b4" stroke-width="1.2"/>
+    </svg>
+    <div class="songs-patch-tape"></div>
+    <svg class="songs-pink-ribbon-tail" viewBox="0 0 44 64" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 Q26 18 36 58 L16 48 Q8 22 0 12 Z" fill="#e8a4b8" stroke="#b35f79" stroke-width="0.8"/>
+    </svg>
+    <svg class="songs-cream-button" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="30" r="26" fill="#ebe0d2" stroke="#c4b39e" stroke-width="2"/>
+      <circle cx="30" cy="30" r="19" fill="none" stroke="#cbbba6" stroke-width="1.5"/>
+      <circle cx="24" cy="24" r="2.8" fill="#54382d"/><circle cx="36" cy="24" r="2.8" fill="#54382d"/>
+      <circle cx="24" cy="36" r="2.8" fill="#54382d"/><circle cx="36" cy="36" r="2.8" fill="#54382d"/>
+    </svg>
+
+    <!-- Sello de cera carmesí abajo a la derecha -->
+    <svg class="songs-wax-seal-corner" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="42" fill="#7a1b2b" stroke="#4f0d18" stroke-width="2"/>
+      <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,220,210,0.38)" stroke-width="1.5"/>
+      <path d="M50 38 C42 28 30 38 50 58 C70 38 58 28 50 38 Z" fill="none" stroke="rgba(255,220,210,0.48)" stroke-width="2"/>
+    </svg>
+
+    <div class="songs-container">
+      <h2 class="songs-title script-title">Songs that remind me of you</h2>
+
+      <div class="songs-layout">
+        <ol class="song-list" id="song-list"></ol>
+
+        <div class="vinyl-column">
+          <div class="vinyl-showcase" id="vinyl-showcase" role="button" aria-label="Play or pause">
+            <!-- FOTO OPCIONAL: portada-disco.jpg -->
+            <div class="feature-photo-sleeve slot-wrap" data-slot-wrap="portada-disco">
+              <img class="slot-img photo" data-slot="portada-disco" src="portada-disco.jpg" alt="Portada del disco" onload="onSlotLoad(this)" onerror="onSlotError(this)" />
+              <div class="slot-fallback" id="fb-portada-disco"></div>
+            </div>
+            <div class="vinyl-record">
+              <svg class="vinyl-spin" viewBox="0 0 264 264" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="vinylGlare" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fff" stop-opacity="0.44"/>
+                    <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="132" cy="132" r="128" fill="#121011" stroke="#363032" stroke-width="1.2"/>
+                <circle cx="132" cy="132" r="114" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.9"/>
+                <circle cx="132" cy="132" r="98" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="0.9"/>
+                <circle cx="132" cy="132" r="82" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.9"/>
+                <circle cx="132" cy="132" r="66" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="0.9"/>
+                <path d="M132 132 L46 28 A128 128 0 0 1 114 4 Z" fill="url(#vinylGlare)"/>
+                <path d="M132 132 L218 236 A128 128 0 0 1 150 260 Z" fill="url(#vinylGlare)"/>
+                <circle cx="132" cy="132" r="40" fill="#ebe4dd" stroke="#c4bcb4" stroke-width="1.2"/>
+                <circle cx="132" cy="132" r="6.5" fill="#141112"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="player-bar">
+            <button class="player-ctrl-btn" id="play-pause-btn" aria-label="Play o pausa">
+              <svg id="play-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="player-track-meta">
+              <div class="player-track-title" id="player-track-title">Those Eyes — New West</div>
+              <div class="player-progress"><div class="player-progress-fill" id="player-progress-fill"></div></div>
+            </div>
+            <button class="player-ctrl-btn" id="mute-btn" aria-label="Silenciar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-back" onclick="showScreen('screen-hub')">BACK</button>
+  </section>
+
+  <!-- =====================================================================
+       6. RAZONES (#screen-reasons)
+  ===================================================================== -->
+  <section id="screen-reasons" class="screen">
+    <div class="reasons-bg">
+      <div class="reasons-wall"></div>
+      <div class="reasons-rail"></div>
+      <div class="reasons-wainscot">
+        <div class="walnut-panel"></div><div class="walnut-panel"></div><div class="walnut-panel"></div>
+        <div class="walnut-panel"></div><div class="walnut-panel"></div><div class="walnut-panel"></div>
+      </div>
+    </div>
+
+    <h2 class="reasons-title script-title">Reasons Why I Love You</h2>
+
+    <div class="reasons-stage">
+      <div class="reasons-col" id="reasons-left"></div>
+
+      <div class="mirror-assembly">
+        <!-- FOTO OPCIONAL: foto-espejo.jpg -->
+        <div class="mirror-photo-oval slot-wrap" data-slot-wrap="foto-espejo">
+          <img class="slot-img photo" data-slot="foto-espejo" src="foto-espejo.jpg" alt="Foto en el espejo" onload="onSlotLoad(this)" onerror="onSlotError(this)" />
+          <div class="slot-fallback" id="fb-foto-espejo"></div>
+        </div>
+        <svg class="mirror-frame-overlay" viewBox="0 0 266 365" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fae19a"/>
+              <stop offset="32%" stop-color="#c99c47"/>
+              <stop offset="68%" stop-color="#694616"/>
+              <stop offset="100%" stop-color="#fae19a"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#goldFrame)" fill-rule="evenodd" stroke="#4f330d" stroke-width="1.4"
+            d="M133 44 C194 44 238 104 238 182 C238 260 194 320 133 320 C72 320 28 260 28 182 C28 104 72 44 133 44 Z M133 64 C84 64 45 117 45 182 C45 247 84 300 133 300 C182 300 221 247 221 182 C221 117 182 64 133 64 Z"/>
+          <path d="M98 48 Q118 4 133 14 Q148 4 168 48 Q148 36 133 44 Q118 36 98 48 Z" fill="url(#goldFrame)" stroke="#4f330d" stroke-width="1"/>
+          <path d="M110 314 Q133 358 156 314 Z" fill="url(#goldFrame)" stroke="#4f330d" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="reasons-col" id="reasons-right"></div>
+    </div>
+
+    <button class="nav-back" onclick="showScreen('screen-hub')">BACK</button>
+  </section>
+
+  <!-- =====================================================================
+       7. DESEOS (#screen-wishes)
+  ===================================================================== -->
+  <section id="screen-wishes" class="screen">
+    <div class="wishes-bg">
+      <div class="wishes-wall"></div>
+      <div class="wishes-rail"></div>
+      <div class="wishes-wainscot">
+        <div class="cream-panel"></div><div class="cream-panel"></div><div class="cream-panel"></div><div class="cream-panel"></div>
+        <div class="cream-panel"></div><div class="cream-panel"></div><div class="cream-panel"></div><div class="cream-panel"></div>
+      </div>
+    </div>
+
+    <h2 class="wishes-title script-title">Wishes for you</h2>
+
+    <div class="wishes-stage">
+      <div class="wishes-col" id="wishes-left"></div>
+
+      <!-- SLOT 8: tarro-deseos.png -->
+      <div class="jar-center-slot slot-wrap" data-slot-wrap="tarro-deseos">
+        <!-- Tarro central de deseos (coloca tarro-deseos.png junto a index.html) -->
+        <img class="slot-img cutout" data-slot="tarro-deseos" src="tarro-deseos.png" alt="Tarro de deseos" onload="onSlotLoad(this)" onerror="onSlotError(this)" />
+        <div class="slot-fallback" id="fb-tarro-deseos"></div>
+      </div>
+
+      <div class="wishes-col" id="wishes-right"></div>
+    </div>
+
+    <button class="nav-back" onclick="showScreen('screen-hub')">BACK</button>
+  </section>
+
+  <!-- =====================================================================
+       BOTÓN & PANEL "Adjuntar imágenes"
+  ===================================================================== -->
+  <button id="attach-toggle-btn" type="button" aria-label="Adjuntar imágenes">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+    <span>Adjuntar imágenes</span>
+  </button>
+
+  <div id="drawer-backdrop"></div>
+  <aside id="attach-drawer" aria-label="Adjuntar imágenes">
+    <div class="drawer-head">
+      <h3>Adjuntar imágenes</h3>
+      <button class="drawer-close" id="drawer-close-btn" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="jump-chips">
+        <button class="chip-btn" type="button" onclick="jumpTo('screen-home')">Portada</button>
+        <button class="chip-btn" type="button" onclick="jumpTo('screen-hub')">Menú</button>
+        <button class="chip-btn" type="button" onclick="jumpTo('screen-letter')">Carta</button>
+        <button class="chip-btn" type="button" onclick="jumpTo('screen-flowers')">Flores</button>
+        <button class="chip-btn" type="button" onclick="jumpTo('screen-songs')">Canciones</button>
+        <button class="chip-btn" type="button" onclick="jumpTo('screen-reasons')">Razones</button>
+        <button class="chip-btn" type="button" onclick="jumpTo('screen-wishes')">Deseos</button>
+      </div>
+
+      <h4 class="drawer-section-title">8 imágenes principales</h4>
+      <div id="main-slots-panel" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
+
+      <details class="optional-photos">
+        <summary>Fotos personales opcionales</summary>
+        <div id="optional-slots-panel" style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.65rem;"></div>
+      </details>
+
+      <button class="download-btn" type="button" id="download-html-btn">
+        Descargar index.html con mis imágenes
+      </button>
+
+      <p class="drawer-note">
+        O coloca tus PNG/JPG con esos mismos nombres en la misma carpeta que index.html.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Mapa embebible que se actualiza al exportar index.html -->
+  <script id="embedded-assets-data" type="application/json">{"assets":{},"scales":{}}</script>
+
+  <script>
+    /* =====================================================================
+       CONFIGURACIÓN DE LOS 8 SLOTS PRINCIPALES + 8 FOTOS OPCIONALES
+    ===================================================================== */
+    const MAIN_SLOTS = [
+      { key: 'icono-carta',     file: 'icono-carta.png',     label: 'Icono Carta (Menú)',         screen: 'screen-hub' },
+      { key: 'flores-carta',    file: 'flores-carta.png',    label: 'Flores adentro de la Carta', screen: 'screen-letter' },
+      { key: 'icono-flores',    file: 'icono-flores.png',    label: 'Icono Flores (Menú)',        screen: 'screen-hub' },
+      { key: 'ramo-flores',     file: 'ramo-flores.png',     label: 'Ramo adentro de Flores',     screen: 'screen-flowers' },
+      { key: 'icono-canciones', file: 'icono-canciones.png', label: 'Icono Canciones (Menú)',     screen: 'screen-hub' },
+      { key: 'icono-razones',   file: 'icono-razones.png',   label: 'Icono Razones (Menú)',       screen: 'screen-hub' },
+      { key: 'icono-deseos',    file: 'icono-deseos.png',    label: 'Icono Deseos (Menú)',        screen: 'screen-hub' },
+      { key: 'tarro-deseos',    file: 'tarro-deseos.png',    label: 'Tarro adentro de Deseos',    screen: 'screen-wishes' }
+    ];
+
+    const OPTIONAL_SLOTS = [
+      { key: 'polaroid-1',    file: 'polaroid-1.jpg',    label: 'Polaroid 1',         screen: 'screen-flowers' },
+      { key: 'polaroid-2',    file: 'polaroid-2.jpg',    label: 'Polaroid 2',         screen: 'screen-flowers' },
+      { key: 'polaroid-3',    file: 'polaroid-3.jpg',    label: 'Polaroid 3',         screen: 'screen-flowers' },
+      { key: 'polaroid-4',    file: 'polaroid-4.jpg',    label: 'Polaroid 4',         screen: 'screen-flowers' },
+      { key: 'polaroid-5',    file: 'polaroid-5.jpg',    label: 'Polaroid 5',         screen: 'screen-flowers' },
+      { key: 'polaroid-6',    file: 'polaroid-6.jpg',    label: 'Polaroid 6',         screen: 'screen-flowers' },
+      { key: 'portada-disco', file: 'portada-disco.jpg', label: 'Portada del disco',  screen: 'screen-songs' },
+      { key: 'foto-espejo',   file: 'foto-espejo.jpg',   label: 'Foto en el espejo',  screen: 'screen-reasons' }
+    ];
+
+    const POLAROIDS = [
+      { key: 'polaroid-1', caption: 'No matter how many chances I was given again, I would still find my way back to you.', tilt: -5 },
+      { key: 'polaroid-2', caption: 'Every simple moment with you holds a quiet place inside my heart.', tilt: 4 },
+      { key: 'polaroid-3', caption: 'Being beside you brings a comfort I cannot always put into words.', tilt: -3 },
+      { key: 'polaroid-4', caption: 'You have a way of making even the simplest days feel special and meaningful.', tilt: 4.5 },
+      { key: 'polaroid-5', caption: 'I love how you make me smile without even trying, every single day.', tilt: -4 },
+      { key: 'polaroid-6', caption: 'I admire the person you are and the person you are still becoming.', tilt: 3.5 }
+    ];
+
+    const SONGS = [
+      { title: 'Those Eyes', artist: 'New West', note: 'Every little thing about you stays with me.', chords: [[261.6, 329.6, 392.0], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6], [196.0, 246.9, 293.7]] },
+      { title: 'Die With A Smile', artist: 'Lady Gaga & Bruno Mars', note: "I'd choose you in every lifetime.", chords: [[293.7, 369.9, 440.0], [246.9, 293.7, 369.9], [196.0, 246.9, 293.7], [220.0, 277.2, 329.6]] },
+      { title: 'Best Part', artist: 'Daniel Caesar ft. H.E.R.', note: 'You make my days feel a little brighter.', chords: [[220.0, 261.6, 329.6], [196.0, 246.9, 329.6], [174.6, 220.0, 261.6], [164.8, 196.0, 246.9]] },
+      { title: 'I Like Me Better', artist: 'Lauv', note: 'I love the person I am around you.', chords: [[246.9, 311.1, 369.9], [207.7, 246.9, 311.1], [164.8, 207.7, 246.9], [185.0, 220.0, 277.2]] },
+      { title: 'Every Summertime', artist: 'NIKI', note: 'You make even simple moments unforgettable.', chords: [[261.6, 311.1, 392.0], [233.1, 293.7, 349.2], [207.7, 261.6, 311.1], [196.0, 246.9, 293.7]] }
+    ];
+
+    const REASONS = [
+      'I love the way you make ordinary moments feel like memories worth keeping.',
+      'I love your little habits and all the things that make you uniquely you.',
+      'I love seeing you passionate about the things that make you happy.',
+      'I love how you can make me laugh even when I am having a difficult day.',
+      'I love listening to your stories, even when they are about the most random things.',
+      'I love you not only for the happy moments, but also for the person you are beyond them.',
+      'I love that there is always something new to discover about you.',
+      'I love your presence, especially during moments when words are not even necessary.',
+      'I love how you continue to grow and work toward becoming a better version of yourself.',
+      'I love how comfortable I can be around you without pretending to be someone else.'
+    ];
+
+    const WISHES = [
+      'I wish you endless reasons to smile, genuine laughter that comes effortlessly, and countless little moments that make you feel how beautiful life can be.',
+      'I wish you a peaceful mind, a lighter heart, and days that feel less overwhelming where you can finally breathe, rest, and feel at ease with everything around you.',
+      'I wish you all the success your heart desires; may your hard work, patience, and sacrifices lead you to opportunities and achievements you have always dreamed of.',
+      'I wish you continuous growth, the courage to embrace change, the wisdom to learn from every experience, and the ability to recognize how far you have come.',
+      'I wish you the strength to face every challenge that comes your way, the courage to keep going when things get difficult, and the faith to believe better days are ahead.',
+      'I wish you a love that makes you feel appreciated, understood, valued, and accepted, and I hope you never run out of reasons to feel how good life can be.'
+    ];
+
+    /* Estado de activos embebidos/subidos y escalas */
+    const STATE = { assets: {}, scales: {} };
+    try {
+      const raw = document.getElementById('embedded-assets-data').textContent;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        STATE.assets = parsed.assets || {};
+        STATE.scales = parsed.scales || {};
+      }
+    } catch (_) {}
+
+    /* =====================================================================
+       ILUSTRACIONES SVG DETALLADAS DE RESPALDO (ZERO EMOJIS)
+    ===================================================================== */
+    const SVG_FALLBACKS = {
+      'icono-carta': `<svg viewBox="0 0 140 116" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="18" width="120" height="80" rx="5" fill="#fbf6ee" stroke="#dfd2c4" stroke-width="1.5"/>
+        <path d="M10 18 L70 64 L130 18 Z" fill="#f3e8da" stroke="#dfd2c4" stroke-width="1"/>
+        <path d="M10 98 L70 54 L130 98 Z" fill="#fffdf9" opacity="0.6"/>
+        <circle cx="70" cy="60" r="12" fill="#f2dce2" stroke="#d8b0be" stroke-width="1.2"/>
+        <circle cx="67" cy="57" r="4" fill="#ffffff" opacity="0.7"/>
+      </svg>`,
+
+      'icono-flores': `<svg viewBox="0 0 140 156" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 66 L70 132 L108 66 Q70 84 32 66 Z" fill="#f4e6d8" stroke="#ccb8a6" stroke-width="1.2"/>
+        <g fill="#5b8252"><ellipse cx="42" cy="52" rx="9" ry="20" transform="rotate(-32 42 52)"/><ellipse cx="98" cy="52" rx="9" ry="20" transform="rotate(32 98 52)"/></g>
+        <circle cx="52" cy="54" r="16" fill="#eb88a6"/><circle cx="52" cy="54" r="9" fill="#f9bed0"/>
+        <circle cx="88" cy="54" r="16" fill="#e67a9b"/><circle cx="88" cy="54" r="9" fill="#f7b3c8"/>
+        <circle cx="70" cy="40" r="18" fill="#de6488"/><circle cx="70" cy="40" r="10" fill="#f5a6be"/>
+        <circle cx="70" cy="64" r="15" fill="#f29cb6"/><circle cx="70" cy="64" r="8" fill="#ffd1df"/>
+        <path d="M70 104 C50 88 34 100 40 112 C46 122 62 110 70 104 Z" fill="#f4b3c6" stroke="#c96e8a" stroke-width="0.9"/>
+        <path d="M70 104 C90 88 106 100 100 112 C94 122 78 110 70 104 Z" fill="#f4b3c6" stroke="#c96e8a" stroke-width="0.9"/>
+        <ellipse cx="70" cy="104" rx="5.5" ry="4.5" fill="#ffe0ea"/>
+      </svg>`,
+
+      'icono-canciones': `<svg viewBox="0 0 140 132" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="hVinyl" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#6e2432"/>
+            <stop offset="55%" stop-color="#3c0f18"/>
+            <stop offset="100%" stop-color="#1b060a"/>
+          </radialGradient>
+        </defs>
+        <path d="M70 118 C22 86 8 56 16 34 C24 14 48 12 64 28 L70 36 L76 28 C92 12 116 14 124 34 C132 56 118 86 70 118 Z" fill="url(#hVinyl)" stroke="#24080d" stroke-width="1.2"/>
+        <path d="M70 104 C34 78 22 54 28 38 C34 24 50 24 62 36 L70 46 L78 36 C90 24 106 24 112 38 C118 54 106 78 70 104 Z" fill="none" stroke="rgba(255,225,225,0.22)" stroke-width="1"/>
+        <path d="M70 90 C44 70 36 52 40 42 C44 34 54 34 62 42 L70 52 L78 42 C86 34 96 34 100 42 C104 52 96 70 70 90 Z" fill="none" stroke="rgba(255,225,225,0.16)" stroke-width="1"/>
+        <circle cx="70" cy="64" r="17" fill="#f7efe4" stroke="#d9c6b4" stroke-width="1"/>
+        <circle cx="70" cy="64" r="3.6" fill="#2b080e"/>
+      </svg>`,
+
+      'icono-razones': `<svg viewBox="0 0 140 154" xmlns="http://www.w3.org/2000/svg">
+        <line x1="88" y1="92" x2="96" y2="38" stroke="rgba(255,248,240,0.85)" stroke-width="1"/>
+        <line x1="88" y1="92" x2="112" y2="48" stroke="rgba(255,248,240,0.85)" stroke-width="1"/>
+        <ellipse cx="96" cy="28" rx="14" ry="17" fill="#fffaf5" stroke="#e4d8d2" stroke-width="1"/>
+        <ellipse cx="114" cy="40" rx="12" ry="15" fill="#f7e6ea" stroke="#e0c8cf" stroke-width="1"/>
+        <circle cx="48" cy="74" r="10" fill="#fffaf5" stroke="#dfd2c8" stroke-width="1"/>
+        <circle cx="78" cy="74" r="10" fill="#fffaf5" stroke="#dfd2c8" stroke-width="1"/>
+        <ellipse cx="63" cy="116" rx="22" ry="20" fill="#fffaf5" stroke="#dfd2c8" stroke-width="1"/>
+        <circle cx="63" cy="88" r="22" fill="#fffaf5" stroke="#dfd2c8" stroke-width="1"/>
+        <circle cx="56" cy="86" r="2.2" fill="#4a302c"/><circle cx="70" cy="86" r="2.2" fill="#4a302c"/>
+        <ellipse cx="63" cy="92" rx="3.4" ry="2.2" fill="#c98e96"/>
+        <circle cx="46" cy="116" r="8" fill="#fffaf5" stroke="#dfd2c8" stroke-width="1"/>
+        <circle cx="80" cy="112" r="8" fill="#fffaf5" stroke="#dfd2c8" stroke-width="1"/>
+      </svg>`,
+
+      'icono-deseos': `<svg viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bWing" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="70%" stop-color="#f8dde5"/>
+            <stop offset="100%" stop-color="#e3a8ba"/>
+          </radialGradient>
+        </defs>
+        <path d="M68 62 C44 14 10 14 14 48 C18 74 48 76 66 68 Z" fill="url(#bWing)" stroke="#c9879b" stroke-width="1"/>
+        <path d="M72 62 C96 14 130 14 126 48 C122 74 92 76 74 68 Z" fill="url(#bWing)" stroke="#c9879b" stroke-width="1"/>
+        <path d="M66 68 C36 74 20 98 34 106 C50 112 64 90 68 72 Z" fill="url(#bWing)" stroke="#c9879b" stroke-width="1"/>
+        <path d="M74 68 C104 74 120 98 106 106 C90 112 76 90 72 72 Z" fill="url(#bWing)" stroke="#c9879b" stroke-width="1"/>
+        <ellipse cx="70" cy="66" rx="3.2" ry="18" fill="#9c6b7a"/>
+      </svg>`,
+
+      'flores-carta': `<svg viewBox="0 0 340 332" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lilyG" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#d8e396"/>
+            <stop offset="22%" stop-color="#e3568a"/>
+            <stop offset="68%" stop-color="#f7cad9"/>
+            <stop offset="100%" stop-color="#fff8fa"/>
+          </radialGradient>
+        </defs>
+        <path d="M36 318 Q100 220 148 166 M32 316 Q128 168 205 102" fill="none" stroke="#537a4c" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(204 106) rotate(-14)">
+          <path d="M0 0 C-18 -46 -8 -84 0 -92 C8 -84 18 -46 0 0 Z" fill="url(#lilyG)" stroke="#d989a4" stroke-width="0.9"/>
+          <path d="M0 0 C32 -36 72 -34 84 -26 C74 -12 42 10 0 0 Z" fill="url(#lilyG)" stroke="#d989a4" stroke-width="0.9"/>
+          <path d="M0 0 C34 18 54 58 50 70 C38 66 12 40 0 0 Z" fill="url(#lilyG)" stroke="#d989a4" stroke-width="0.9"/>
+          <path d="M0 0 C-36 22 -64 46 -72 38 C-66 26 -38 -2 0 0 Z" fill="url(#lilyG)" stroke="#d989a4" stroke-width="0.9"/>
+          <path d="M0 0 C-34 -32 -66 -18 -74 -10 C-64 -2 -34 8 0 0 Z" fill="url(#lilyG)" stroke="#d989a4" stroke-width="0.9"/>
+          <g fill="#7d2b24"><ellipse cx="20" cy="-34" rx="4.5" ry="2" transform="rotate(-35 20 -34)"/><ellipse cx="-18" cy="-34" rx="4.5" ry="2" transform="rotate(35 -18 -34)"/></g>
+        </g>
+        <g transform="translate(132 186) rotate(24)">
+          <path d="M0 0 C-20 -48 -8 -88 0 -96 C8 -88 20 -48 0 0 Z" fill="url(#lilyG)" stroke="#d989a4" stroke-width="0.9"/>
+          <path d="M0 0 C36 -36 78 -32 88 -24 C78 -10 46 10 0 0 Z" fill="url(#lilyG)" stroke="#d989a4" stroke-width="0.9"/>
+          <path d="M0 0 C36 22 56 62 52 74 C40 70 14 42 0 0 Z" fill="url(#lilyG)" stroke="#d989a4" stroke-width="0.9"/>
+          <path d="M0 0 C-38 24 -68 48 -76 40 C-70 28 -40 -2 0 0 Z" fill="url(#lilyG)" stroke="#d989a4" stroke-width="0.9"/>
+          <path d="M0 0 C-36 -32 -70 -16 -78 -8 C-66 0 -36 10 0 0 Z" fill="url(#lilyG)" stroke="#d989a4" stroke-width="0.9"/>
+        </g>
+      </svg>`,
+
+      'ramo-flores': `<svg viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="kraftP" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e3bc82"/><stop offset="55%" stop-color="#c99c5e"/><stop offset="100%" stop-color="#9e7138"/></linearGradient>
+          <linearGradient id="satinP" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffdce6"/><stop offset="55%" stop-color="#e89cb2"/><stop offset="100%" stop-color="#c46e88"/></linearGradient>
+        </defs>
+        <g stroke="#4c7344" stroke-width="5" stroke-linecap="round"><line x1="152" y1="305" x2="146" y2="394"/><line x1="168" y1="305" x2="168" y2="402"/><line x1="184" y1="305" x2="190" y2="394"/></g>
+        <g fill="#4f7848"><ellipse cx="86" cy="138" rx="18" ry="48" transform="rotate(-38 86 138)"/><ellipse cx="254" cy="138" rx="18" ry="48" transform="rotate(38 254 138)"/></g>
+        <g fill="#7d52ab"><ellipse cx="110" cy="48" rx="6" ry="18" transform="rotate(-24 110 48)"/><ellipse cx="136" cy="34" rx="6" ry="19" transform="rotate(-12 136 34)"/><ellipse cx="168" cy="28" rx="6.5" ry="20"/><ellipse cx="198" cy="36" rx="6" ry="19" transform="rotate(12 198 36)"/><ellipse cx="228" cy="52" rx="6" ry="18" transform="rotate(24 228 52)"/></g>
+        <g fill="#fffdf8" stroke="#e2d4cc" stroke-width="0.8"><circle cx="96" cy="116" r="16"/><circle cx="242" cy="118" r="16"/><circle cx="148" cy="88" r="15"/><circle cx="196" cy="90" r="15"/></g>
+        <circle cx="122" cy="148" r="38" fill="#e67397"/><circle cx="122" cy="148" r="24" fill="#f5a3bc"/><circle cx="122" cy="148" r="12" fill="#d94e78"/>
+        <circle cx="216" cy="146" r="36" fill="#eb82a3"/><circle cx="216" cy="146" r="23" fill="#f7b3c8"/><circle cx="216" cy="146" r="12" fill="#d95980"/>
+        <circle cx="168" cy="118" r="40" fill="#de5f87"/><circle cx="168" cy="118" r="25" fill="#f294b0"/><circle cx="168" cy="118" r="12" fill="#cc3d69"/>
+        <circle cx="168" cy="178" r="34" fill="#ed8fab"/><circle cx="168" cy="178" r="20" fill="#f9bfd0"/>
+        <path d="M52 178 L170 342 L288 178 Q170 220 52 178 Z" fill="url(#kraftP)" stroke="#8c622d" stroke-width="1.2"/>
+        <path d="M170 278 C118 232 76 264 90 302 C104 330 152 298 170 278 Z" fill="url(#satinP)" stroke="#b35f79" stroke-width="1"/>
+        <path d="M170 278 C222 232 264 264 250 302 C236 330 188 298 170 278 Z" fill="url(#satinP)" stroke="#b35f79" stroke-width="1"/>
+        <path d="M164 286 Q136 338 112 376 L132 384 Q152 340 170 294 Z" fill="url(#satinP)"/>
+        <path d="M176 286 Q204 338 228 376 L208 384 Q188 340 170 294 Z" fill="url(#satinP)"/>
+        <ellipse cx="170" cy="280" rx="14" ry="12" fill="#ffe2ea" stroke="#b35f79" stroke-width="1"/>
+      </svg>`,
+
+      'tarro-deseos': `<svg viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="jGlass" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="rgba(255,244,247,0.86)"/><stop offset="25%" stop-color="rgba(248,224,232,0.34)"/><stop offset="100%" stop-color="rgba(255,246,249,0.82)"/></linearGradient>
+          <linearGradient id="jBow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffe2ea"/><stop offset="55%" stop-color="#ed9cb4"/><stop offset="100%" stop-color="#c96e8a"/></linearGradient>
+        </defs>
+        <ellipse cx="160" cy="368" rx="96" ry="12" fill="rgba(128,84,96,0.22)"/>
+        <rect x="76" y="106" width="168" height="252" rx="34" fill="url(#jGlass)" stroke="#e6c3cd" stroke-width="2.2"/>
+        <circle cx="122" cy="318" r="28" fill="#eb84a3"/><circle cx="122" cy="318" r="14" fill="#f7bdd0"/><circle cx="122" cy="318" r="6" fill="#f2d274"/>
+        <circle cx="198" cy="316" r="26" fill="#e87a9b"/><circle cx="198" cy="316" r="13" fill="#f7b3c8"/><circle cx="198" cy="316" r="5.5" fill="#f2d274"/>
+        <circle cx="160" cy="300" r="32" fill="#de6488"/><circle cx="160" cy="300" r="18" fill="#f5a6be"/><circle cx="160" cy="300" r="7" fill="#f2d274"/>
+        <ellipse cx="48" cy="356" rx="14" ry="8" fill="#f2b0c4" transform="rotate(-14 48 356)"/>
+        <ellipse cx="272" cy="354" rx="13" ry="7.5" fill="#eda3b8" transform="rotate(16 272 354)"/>
+        <path d="M98 134 Q92 232 98 328" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="5" stroke-linecap="round"/>
+        <rect x="96" y="66" width="128" height="42" rx="8" fill="#dfd9db" stroke="#aba0a5" stroke-width="1.6"/>
+        <path d="M160 112 C98 62 50 98 68 140 C86 172 140 132 160 112 Z" fill="url(#jBow)" stroke="#b35f79" stroke-width="1.1"/>
+        <path d="M160 112 C222 62 270 98 252 140 C234 172 180 132 160 112 Z" fill="url(#jBow)" stroke="#b35f79" stroke-width="1.1"/>
+        <path d="M152 122 Q118 196 96 258 L118 264 Q138 200 160 132 Z" fill="url(#jBow)"/>
+        <path d="M168 122 Q202 196 224 258 L202 264 Q182 200 160 132 Z" fill="url(#jBow)"/>
+        <ellipse cx="160" cy="112" rx="15" ry="12" fill="#ffe6ee" stroke="#b35f79" stroke-width="1"/>
+      </svg>`,
+
+      'portada-disco': `<svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="280" height="280" fill="#3a2f2e"/>
+        <rect x="28" y="34" width="144" height="186" fill="#4f3932" stroke="#241a18" stroke-width="4"/>
+        <rect x="42" y="50" width="116" height="128" fill="#ebd0a2" opacity="0.86"/>
+        <circle cx="192" cy="148" r="16" fill="#211715"/><path d="M168 258 Q192 168 216 258 Z" fill="#211715"/>
+        <rect y="242" width="280" height="38" fill="#1e1615"/>
+      </svg>`,
+
+      'foto-espejo': `<svg viewBox="0 0 176 236" xmlns="http://www.w3.org/2000/svg">
+        <rect width="176" height="236" fill="#4f3932"/>
+        <circle cx="88" cy="84" r="48" fill="#e6c39c" opacity="0.26"/>
+        <circle cx="88" cy="92" r="22" fill="#2b1e1a"/>
+        <path d="M50 236 Q88 118 126 236 Z" fill="#2b1e1a"/>
+        <path d="M22 28 L152 214" stroke="rgba(255,250,242,0.22)" stroke-width="24"/>
+      </svg>`
+    };
+
+    const ORCHID_SVG = `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="24" cy="12" rx="8" ry="11" fill="#ed8fab"/><ellipse cx="11" cy="24" rx="10" ry="7" fill="#e67397" transform="rotate(-14 11 24)"/>
+      <ellipse cx="37" cy="24" rx="10" ry="7" fill="#e67397" transform="rotate(14 37 24)"/><ellipse cx="17" cy="36" rx="7" ry="9" fill="#f2a7be" transform="rotate(20 17 36)"/>
+      <ellipse cx="31" cy="36" rx="7" ry="9" fill="#f2a7be" transform="rotate(-20 31 36)"/><circle cx="24" cy="24" r="5" fill="#d94e78"/><circle cx="24" cy="24" r="2.2" fill="#f7d57e"/>
+    </svg>`;
+
+    const BUTTERFLY_SVG = `<svg viewBox="0 0 52 44" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25 22 C16 4 2 2 2 14 C2 24 14 28 24 26 Z" fill="#f5c6d4" fill-opacity="0.88" stroke="#c97d94" stroke-width="0.9"/>
+      <path d="M27 22 C36 4 50 2 50 14 C50 24 38 28 28 26 Z" fill="#f5c6d4" fill-opacity="0.88" stroke="#c97d94" stroke-width="0.9"/>
+      <path d="M24 26 C12 28 6 36 12 40 C18 44 24 36 25 28 Z" fill="#f0b4c6" fill-opacity="0.88" stroke="#c97d94" stroke-width="0.9"/>
+      <path d="M28 26 C40 28 46 36 40 40 C34 44 28 36 27 28 Z" fill="#f0b4c6" fill-opacity="0.88" stroke="#c97d94" stroke-width="0.9"/>
+      <ellipse cx="26" cy="25" rx="1.8" ry="8" fill="#8f5466"/>
+    </svg>`;
+
+    // onSlotLoad and onSlotError are defined in <head> to prevent ReferenceError
+
+    /* =====================================================================
+       INICIALIZACIÓN DE CONTENIDO & PANELES
+    ===================================================================== */
+    function initPage() {
+      // Inyectar SVGs de respaldo en los 8 slots principales + portada + espejo
+      Object.keys(SVG_FALLBACKS).forEach((key) => {
+        const el = document.getElementById(`fb-${key}`);
+        if (el) el.innerHTML = SVG_FALLBACKS[key];
+      });
+
+      // Polaroids en #screen-flowers
+      const pLeft = document.getElementById('polaroids-left');
+      const pRight = document.getElementById('polaroids-right');
+      const polColors = [
+        ['#9e6e72', '#f2d3c4'], ['#594643', '#d9bfb6'], ['#6e5047', '#f0dec8'],
+        ['#7a5c63', '#f2c9d4'], ['#3b2f40', '#d8cfe0'], ['#7a6058', '#e6d3c5']
+      ];
+      POLAROIDS.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'pol-row';
+        const c = polColors[idx];
+        const frame = `
+          <div class="polaroid" style="transform:rotate(${p.tilt}deg);">
+            <div class="polaroid-photo slot-wrap" data-slot-wrap="${p.key}">
+              <img class="slot-img photo" data-slot="${p.key}" src="${p.key}.jpg" alt="Polaroid ${idx + 1}" onload="onSlotLoad(this)" onerror="onSlotError(this)" />
+              <div class="slot-fallback">
+                <svg viewBox="0 0 120 110"><defs><linearGradient id="pg${idx}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c[0]}"/><stop offset="100%" stop-color="${c[1]}"/></linearGradient></defs><rect width="120" height="110" fill="url(#pg${idx})"/><circle cx="60" cy="48" r="18" fill="rgba(255,250,245,0.45)"/></svg>
+              </div>
+            </div>
+          </div>`;
+        const caption = `<p class="pol-caption">${p.caption}</p>`;
+        row.innerHTML = idx < 3 ? caption + frame : frame + caption;
+        (idx < 3 ? pLeft : pRight).appendChild(row);
+      });
+
+      // Lista de canciones
+      const sList = document.getElementById('song-list');
+      const sPals = [
+        ['#3c4e4a', '#e0d3c3', '#2a3633'], ['#5c3238', '#f2b7c7', '#3d1e22'],
+        ['#354259', '#c4d4e8', '#222b3b'], ['#3b2c33', '#d9bac7', '#261b20'], ['#6b3e30', '#f5cb9b', '#42241b']
+      ];
+      SONGS.forEach((s, i) => {
+        const li = document.createElement('li');
+        li.className = 'song-row' + (i === 0 ? ' is-active' : '');
+        const p = sPals[i];
+        li.innerHTML = `
+          <span class="song-number">${i + 1}</span>
+          <div class="song-thumb">
+            <svg viewBox="0 0 60 60"><rect width="60" height="60" fill="${p[0]}"/><circle cx="30" cy="26" r="14" fill="${p[1]}" opacity="0.78"/><rect y="40" width="60" height="20" fill="${p[2]}" opacity="0.88"/></svg>
+          </div>
+          <div class="song-info"><strong>${s.title} — ${s.artist}</strong><span>${s.note}</span></div>`;
+        li.addEventListener('click', () => selectTrack(i));
+        sList.appendChild(li);
+      });
+
+      // Razones
+      const rLeft = document.getElementById('reasons-left');
+      const rRight = document.getElementById('reasons-right');
+      REASONS.forEach((text, i) => {
+        const pill = document.createElement('div');
+        pill.className = 'reason-pill ' + (i < 5 ? `r-l${i + 1}` : `r-r${i - 4}`);
+        pill.textContent = text;
+        (i < 5 ? rLeft : rRight).appendChild(pill);
+      });
+
+      // Deseos
+      const wLeft = document.getElementById('wishes-left');
+      const wRight = document.getElementById('wishes-right');
+      WISHES.forEach((text, i) => {
+        const card = document.createElement('div');
+        card.className = 'wish-card';
+        card.innerHTML = `
+          <svg class="wish-card-svg" viewBox="0 0 320 124" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 4 H298 Q298 22 316 22 V102 Q298 102 298 120 H22 Q22 102 4 102 V22 Q22 22 22 4 Z" fill="rgba(255,250,248,0.86)" stroke="#cb8f99" stroke-width="1.8"/>
+            <path d="M27 9 H293 Q293 26 311 26 V98 Q293 98 293 115 H27 Q27 98 9 98 V26 Q27 26 27 9 Z" fill="none" stroke="#e2bcc2" stroke-width="0.9"/>
+          </svg>
+          <div class="wish-orchid">${ORCHID_SVG}</div>
+          <div class="wish-butterfly">${BUTTERFLY_SVG}</div>
+          <p class="wish-card-text">${text}</p>`;
+        (i < 3 ? wLeft : wRight).appendChild(card);
+      });
+
+      // Construir panel "Adjuntar imágenes"
+      buildDrawerSlots(MAIN_SLOTS, document.getElementById('main-slots-panel'), true);
+      buildDrawerSlots(OPTIONAL_SLOTS, document.getElementById('optional-slots-panel'), false);
+
+      // Sync any local images that already finished loading or failing
+      document.querySelectorAll('img.slot-img').forEach((img) => {
+        if (img.complete) {
+          if (img.naturalWidth > 0) {
+            window.onSlotLoad(img);
+          } else {
+            window.onSlotError(img);
+          }
+        }
+      });
+
+      // Aplicar cualquier activo/escala embebidos previamente
+      Object.keys(STATE.assets).forEach((key) => applyAsset(key, STATE.assets[key]));
+      Object.keys(STATE.scales).forEach((key) => applyScale(key, STATE.scales[key]));
+    }
+
+    function buildDrawerSlots(list, container, withScale) {
+      list.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'slot-card';
+        const scaleVal = STATE.scales[item.key] || 100;
+        card.innerHTML = `
+          <div class="slot-thumb" id="thumb-${item.key}">SVG</div>
+          <div class="slot-meta">
+            <strong>${item.label}</strong>
+            <code>${item.file}</code>
+            <div class="slot-actions">
+              <button class="btn-sm" type="button" data-up="${item.key}">Subir</button>
+              <button class="btn-sm" type="button" data-view="${item.screen}">Ver</button>
+              <button class="btn-sm danger" type="button" data-rm="${item.key}">Quitar</button>
+              <input type="file" id="inp-${item.key}" accept="image/*" style="display:none" />
+            </div>
+            ${withScale ? `
+              <div class="scale-row">
+                <span>Tamaño</span>
+                <input type="range" min="60" max="150" value="${scaleVal}" data-scale="${item.key}" />
+                <span id="sclbl-${item.key}">${scaleVal}%</span>
+              </div>` : ''}
+          </div>`;
+
+        card.querySelector('[data-up]').addEventListener('click', () => {
+          card.querySelector(`#inp-${item.key}`).click();
+        });
+        card.querySelector('[data-view]').addEventListener('click', () => jumpTo(item.screen));
+        card.querySelector('[data-rm]').addEventListener('click', () => removeAsset(item.key, item.file));
+        card.querySelector(`#inp-${item.key}`).addEventListener('change', (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            STATE.assets[item.key] = ev.target.result;
+            applyAsset(item.key, ev.target.result);
+            showToast(`${item.file} cargada`);
+          };
+          reader.readAsDataURL(f);
+        });
+        if (withScale) {
+          card.querySelector(`[data-scale="${item.key}"]`).addEventListener('input', (e) => {
+            const val = parseInt(e.target.value, 10);
+            STATE.scales[item.key] = val;
+            applyScale(item.key, val);
+          });
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function applyAsset(key, dataUrl) {
+      document.querySelectorAll(`img[data-slot="${key}"]`).forEach((img) => {
+        img.src = dataUrl;
+        onSlotLoad(img);
+      });
+      const thumb = document.getElementById(`thumb-${key}`);
+      if (thumb) thumb.innerHTML = `<img src="${dataUrl}" alt="${key}" />`;
+    }
+
+    function removeAsset(key, fallbackFile) {
+      delete STATE.assets[key];
+      document.querySelectorAll(`img[data-slot="${key}"]`).forEach((img) => {
+        img.src = fallbackFile;
+        onSlotError(img);
+      });
+      const thumb = document.getElementById(`thumb-${key}`);
+      if (thumb) thumb.textContent = 'SVG';
+      showToast(`${fallbackFile} restaurada`);
+    }
+
+    function applyScale(key, pct) {
+      const factor = (pct / 100).toFixed(2);
+      document.querySelectorAll(`[data-slot-wrap="${key}"]`).forEach((w) => {
+        w.style.setProperty('--slot-scale', factor);
+      });
+      const lbl = document.getElementById(`sclbl-${key}`);
+      if (lbl) lbl.textContent = `${pct}%`;
+    }
+
+    function exportEmbeddedHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const safeJson = JSON.stringify(STATE).replace(/<\/script/gi, '<\\/script');
+      const dataNode = clone.querySelector('#embedded-assets-data');
+      if (dataNode) dataNode.textContent = safeJson;
+
+      clone.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      const home = clone.querySelector('#screen-home');
+      if (home) home.classList.add('active');
+      const d = clone.querySelector('#attach-drawer');
+      if (d) d.classList.remove('open');
+      const b = clone.querySelector('#drawer-backdrop');
+      if (b) b.classList.remove('open');
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('index.html descargado con tus imágenes');
+    }
+
+    /* =====================================================================
+       REPRODUCTOR MUSICAL AMBIENTAL (WEB AUDIO WARM CHORDS)
+    ===================================================================== */
+    let activeTrack = 0;
+    let isPlaying = false;
+    let isMuted = false;
+    let audioCtx = null;
+    let chordTimer = null;
+    let progTimer = null;
+    let fakePct = 0;
+
+    function playChord(freqs) {
+      if (isMuted) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.09);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.032, now + idx * 0.09 + 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 2.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.09);
+        osc.stop(now + idx * 0.09 + 2.5);
+      });
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      clearInterval(chordTimer);
+      clearInterval(progTimer);
+      document.getElementById('vinyl-showcase').classList.remove('is-playing');
+      document.getElementById('play-svg').innerHTML = '<path d="M8 5v14l11-7z"/>';
+    }
+
+    function startMusic() {
+      isPlaying = true;
+      const track = SONGS[activeTrack];
+      document.getElementById('vinyl-showcase').classList.add('is-playing');
+      document.getElementById('play-svg').innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+      let step = 0;
+      playChord(track.chords[0]);
+      clearInterval(chordTimer);
+      chordTimer = setInterval(() => {
+        step = (step + 1) % track.chords.length;
+        playChord(track.chords[step]);
+      }, 2400);
+      clearInterval(progTimer);
+      progTimer = setInterval(() => {
+        fakePct = (fakePct + 1.2) % 100;
+        document.getElementById('player-progress-fill').style.width = fakePct + '%';
+      }, 300);
+    }
+
+    function selectTrack(idx) {
+      activeTrack = idx;
+      fakePct = 0;
+      const t = SONGS[idx];
+      document.querySelectorAll('.song-row').forEach((el, i) => el.classList.toggle('is-active', i === idx));
+      document.getElementById('player-track-title').textContent = `${t.title} — ${t.artist}`;
+      stopMusic();
+      startMusic();
+    }
+
+    /* =====================================================================
+       NAVEGACIÓN, TOAST & PARTÍCULAS
+    ===================================================================== */
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.add('active');
+        target.scrollTop = 0;
+        const letterText = target.querySelector('.letter-text');
+        if (letterText) letterText.scrollTop = 0;
+      }
+    }
+
+    const drawer = document.getElementById('attach-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const openDrawer = () => { drawer.classList.add('open'); backdrop.classList.add('open'); };
+    const closeDrawer = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); };
+
+    function jumpTo(id) {
+      closeDrawer();
+      showScreen(id);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function initDust() {
+      const c = document.getElementById('dust-canvas');
+      const ctx = c.getContext('2d');
+      let W, H;
+      const motes = [];
+      const resize = () => { W = c.width = window.innerWidth; H = c.height = window.innerHeight; };
+      resize();
+      window.addEventListener('resize', resize);
+      for (let i = 0; i < 24; i++) {
+        motes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + 0.5, vy: -Math.random() * 0.2 - 0.05, a: Math.random() * 0.26 + 0.08 });
+      }
+      (function loop() {
+        ctx.clearRect(0, 0, W, H);
+        motes.forEach((m) => {
+          m.y += m.vy;
+          if (m.y < -8) m.y = H + 8;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 232, 200, ${m.a})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    document.getElementById('open-envelope-btn').addEventListener('click', function () {
+      this.classList.add('opening');
+      setTimeout(() => { showScreen('screen-hub'); this.classList.remove('opening'); }, 450);
+    });
+    document.getElementById('play-pause-btn').addEventListener('click', () => (isPlaying ? stopMusic() : startMusic()));
+    document.getElementById('vinyl-showcase').addEventListener('click', () => (isPlaying ? stopMusic() : startMusic()));
+    document.getElementById('mute-btn').addEventListener('click', () => {
+      isMuted = !isMuted;
+      document.getElementById('mute-btn').style.opacity = isMuted ? '0.45' : '1';
+    });
+    document.getElementById('attach-toggle-btn').addEventListener('click', openDrawer);
+    document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    document.getElementById('download-html-btn').addEventListener('click', exportEmbeddedHtml);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initPage();
+      initDust();
+    });
+  </script>
+</body>
+</html>
